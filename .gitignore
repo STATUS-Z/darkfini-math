@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Lean build artifacts
+metamathematics/lean/.lake/
+metamathematics/lean/*.olean
+metamathematics/lean/*.ilean
+metamathematics/lean/*.trace
+metamathematics/lean/lake-manifest.json
