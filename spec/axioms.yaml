@@ -1,0 +1,70 @@
+version: 2
+# The seven pure Ge Yang axioms. Each carries a formula id from spec/model.tex.
+axioms:
+  - id: AX-1
+    name: Threshold
+    type: T
+    latex: "\\mathsf{T}:\\quad \\exists d^{\\star}>0 : \\mathrm{constraint}(S,d^{\\star})=0"
+    operator: "A(d) = c\\,d"
+    formula: F-002
+    document: syntax/operators.md
+    film_instance: "d^{\\star} = 5\\,d_{base}"
+    theorems: [ThresholdInversion, CriticalPointStability, Sharpness]
+  - id: AX-2
+    name: Nesting
+    type: N
+    latex: "\\mathsf{N}:\\quad \\exists f:\\Sigma\\to\\Sigma : f(\\sigma)\\subset\\sigma \\;\\land\\; \\mathrm{indist}(f(\\sigma),\\sigma)=1"
+    operator: "f(\\sigma) \\subset \\sigma"
+    formula: F-003
+    document: syntax/operators.md
+    film_instance: "dream \\subset dream"
+    theorems: [HiddenDepth, ContainmentSelfSimilarity, NestingClosure]
+  - id: AX-3
+    name: Aggregation
+    type: C
+    latex: "\\mathsf{C}:\\quad \\Gamma(\\mathcal{C}_{i_1},\\dots,\\mathcal{C}_{i_n}) = \\sum_k\\mathcal{C}_{i_k}"
+    operator: "\\Gamma(\\mathcal{C}) = \\sum \\mathcal{C}"
+    formula: F-004
+    document: syntax/operators.md
+    film_instance: "squeeze all dreams"
+    theorems: [Conservation, OrderInvariance, ConstraintUnion]
+  - id: AX-4
+    name: Opacity
+    type: O
+    latex: "\\mathsf{O}:\\quad \\mathrm{NoCloning}(\\psi)=1 \\;\\Longrightarrow\\; \\forall\\mathcal{O}: \\mathcal{O}(\\psi)=\\psi \\;\\Longrightarrow\\; \\mathcal{O}=\\mathbb{I}"
+    operator: "\\mathrm{NoCloning}(\\psi) = 1 \\Rightarrow \\mathcal{O} = \\mathbb{I}"
+    formula: F-005
+    document: syntax/operators.md
+    film_instance: "keycode lock"
+    theorems: [PermanentLock, NoCopy, KeyOnly]
+  - id: AX-5
+    name: Embedding
+    type: E
+    latex: "\\mathsf{E}:\\quad \\gamma\\in\\Sigma \\;\\land\\; \\mathrm{behavior}(\\gamma,\\Sigma)\\to\\mathrm{desired}"
+    operator: "\\gamma \\in \\Sigma"
+    formula: F-006
+    document: syntax/operators.md
+    film_instance: "code-in-dream"
+    theorems: [EndogenousChange, ObservationChannel, NonIntervention]
+  - id: AX-6
+    name: Accumulation
+    type: I
+    latex: "\\mathsf{I}:\\quad \\Sigma_T = \\Delta_T\\circ\\dots\\circ\\Delta_1(\\Sigma_0)"
+    operator: "\\Sigma_T = \\Delta_T\\circ\\dots\\circ\\Delta_1(\\Sigma_0)"
+    formula: F-007
+    document: syntax/operators.md
+    film_instance: "sixty years"
+    theorems: [AccumulationGrowth, NonCommutativity, Invertibility]
+  - id: AX-7
+    name: No-return
+    type: X
+    latex: "\\mathsf{X}:\\quad \\mathrm{exit}(\\Sigma^{\\star})=\\bot \\;\\land\\; \\Sigma^{\\star} = \\lim_{t\\to\\infty}\\Sigma_t"
+    operator: "\\mathrm{exit}(\\Sigma^{\\star}) = \\bot"
+    formula: F-008
+    document: syntax/operators.md
+    film_instance: "refuse to exit"
+    theorems: [ClosedWorldTerminal, TailAbsorption, NoReturnMap]
+
+ge_yang:
+  latex: "\\mathrm{GeYang}(S,G)=1 \\;\\Longleftrightarrow\\; \\mathrm{internal}(S) \\;\\land\\; \\mathrm{own\\_mechanisms}(S) \\;\\land\\; \\mathrm{override\\_intent}(G,S)"
+  formula: F-001
