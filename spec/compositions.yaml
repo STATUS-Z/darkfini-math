@@ -1,0 +1,47 @@
+version: 2
+# Worked compositions. Each is a finite chain over the seven operators. The
+# document that declares the chain is the film-instance table; the spec's tree
+# has no separate examples/ directory, so the table is the single source.
+examples:
+  - id: EX-1
+    axiom: AX-1
+    chain: [T]
+    formula: F-009
+    document: applications/film-instances.md
+    source: applications/film-instances.md
+  - id: EX-2
+    axiom: AX-2
+    chain: [N, E]
+    formula: F-066
+    document: applications/film-instances.md
+    source: applications/film-instances.md
+  - id: EX-3
+    axiom: AX-3
+    chain: [C]
+    formula: F-009
+    document: applications/film-instances.md
+    source: applications/film-instances.md
+  - id: EX-4
+    axiom: AX-4
+    chain: [O]
+    formula: F-009
+    document: applications/film-instances.md
+    source: applications/film-instances.md
+  - id: EX-5
+    axiom: AX-5
+    chain: [E]
+    formula: F-009
+    document: applications/film-instances.md
+    source: applications/film-instances.md
+  - id: EX-6
+    axiom: AX-6
+    chain: [I]
+    formula: F-009
+    document: applications/film-instances.md
+    source: applications/film-instances.md
+  - id: EX-7
+    axiom: AX-7
+    chain: [X]
+    formula: F-009
+    document: applications/film-instances.md
+    source: applications/film-instances.md

@@ -1,0 +1,18 @@
+version: 2
+operators:
+  T: {arity: 1, domain: Threshold, codomain: Threshold, axiom: AX-1, formula: F-002}
+  N: {arity: 1, domain: Nesting,   codomain: Nesting,   axiom: AX-2, formula: F-003}
+  C: {arity: 1, domain: Con,       codomain: Con,       axiom: AX-3, formula: F-004}
+  O: {arity: 1, domain: Opacity,   codomain: Opacity,   axiom: AX-4, formula: F-005}
+  E: {arity: 1, domain: Embed,     codomain: Embed,     axiom: AX-5, formula: F-006}
+  I: {arity: 1, domain: Iter,      codomain: Iter,      axiom: AX-6, formula: F-007}
+  X: {arity: 1, domain: Term,      codomain: Term,      axiom: AX-7, formula: F-008}
+composition:
+  rule: "well-typed chain of the seven operators"
+  closure: "Darkfini is closed under composition"
+  formula: F-011
+classification:
+  formula: F-012
+  generators: F-010
+chain_grammar:
+  formula: F-009
