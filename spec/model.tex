@@ -1,0 +1,429 @@
+% The Darkfini calculus — single human-readable source.
+%
+% Layer markers are the only required metadata:
+%   % LAYER: <Syn|Sem|Met|App|Align|Gate>
+% Every aligned environment after a marker is one formula; every boxed
+% expression is also extracted.
+%
+% Generated structure; edit the formula bodies, then run:
+%   python3 tools/build_registry.py
+
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+% LAYER: Syn
+% F-F-1
+\begin{aligned}
+\mathrm{GeYang}(S,G)=1 \;\Longleftrightarrow\; \mathrm{internal}(S) \;\land\; \mathrm{own\_mechanisms}(S) \;\land\; \mathrm{override\_intent}(G,S)
+\end{aligned}
+% F-F-2
+\begin{aligned}
+\mathsf{T}:\quad \exists d^{\star}>0 : \mathrm{constraint}(S,d^{\star})=0
+\end{aligned}
+% F-F-3
+\begin{aligned}
+\mathsf{N}:\quad \exists f:\Sigma\to\Sigma : f(\sigma)\subset\sigma \;\land\; \mathrm{indist}(f(\sigma),\sigma)=1
+\end{aligned}
+% F-F-4
+\begin{aligned}
+\mathsf{C}:\quad \Gamma(\mathcal{C}_{i_1},\dots,\mathcal{C}_{i_n}) = \sum_k\mathcal{C}_{i_k}
+\end{aligned}
+% F-F-5
+\begin{aligned}
+\mathsf{O}:\quad \mathrm{NoCloning}(\psi)=1 \;\Longrightarrow\; \forall\mathcal{O}: \mathcal{O}(\psi)=\psi \;\Longrightarrow\; \mathcal{O}=\mathbb{I}
+\end{aligned}
+% F-F-6
+\begin{aligned}
+\mathsf{E}:\quad \gamma\in\Sigma \;\land\; \mathrm{behavior}(\gamma,\Sigma)\to\mathrm{desired}
+\end{aligned}
+% F-F-7
+\begin{aligned}
+\mathsf{I}:\quad \Sigma_T = \Delta_T\circ\dots\circ\Delta_1(\Sigma_0)
+\end{aligned}
+% F-F-8
+\begin{aligned}
+\mathsf{X}:\quad \mathrm{exit}(\Sigma^{\star})=\bot \;\land\; \Sigma^{\star} = \lim_{t\to\infty}\Sigma_t
+\end{aligned}
+% F-G-1
+\begin{aligned}
+\mathsf{Chain} ::= \epsilon \mid \mathsf{T}\,\mathsf{Chain} \mid \mathsf{N}\,\mathsf{Chain} \mid \mathsf{C}\,\mathsf{Chain} \mid \mathsf{O}\,\mathsf{Chain} \mid \mathsf{E}\,\mathsf{Chain} \mid \mathsf{I}\,\mathsf{Chain} \mid \mathsf{X}
+\end{aligned}
+% F-G-2
+\begin{aligned}
+\mathsf{Darkfini} = \left\langle \mathsf{T},\mathsf{N},\mathsf{C},\mathsf{O},\mathsf{E},\mathsf{I},\mathsf{X} \right\rangle
+\end{aligned}
+% F-G-3
+\begin{aligned}
+x,y\in\mathsf{Darkfini} \;\Longrightarrow\; x\circ y\in\mathsf{Darkfini}
+\end{aligned}
+% F-G-4
+\begin{aligned}
+\forall x\in\mathsf{Darkfini} :\quad x = \Gamma_k\circ\dots\circ\Gamma_1 \;\land\; \Gamma_i \in \{\mathsf{T},\mathsf{N},\mathsf{C},\mathsf{O},\mathsf{E},\mathsf{I},\mathsf{X}\}
+\end{aligned}
+
+% LAYER: Sem
+% F-H-1
+\begin{aligned}
+\mathsf{Sem}_{\mathrm{type}} : \mathsf{Chain}\to\mathsf{Type}
+\end{aligned}
+% F-H-2
+\begin{aligned}
+\mathsf{Sem}_{\mathrm{cat}} : \mathcal{C}\to\mathcal{C}
+\end{aligned}
+% F-H-3
+\begin{aligned}
+\mathsf{Sem}_{\mathrm{op}} : \mathsf{Tree}\to\mathsf{Tree}
+\end{aligned}
+% F-H-4
+\begin{aligned}
+\mathsf{Sem}_{\mathrm{modal}} : \mathsf{Formula}\to\mathsf{Formula}
+\end{aligned}
+% F-H-5
+\begin{aligned}
+\tau_{ij} : \mathsf{Sem}_i \to \mathsf{Sem}_j \quad\text{type-preserving translation}
+\end{aligned}
+% F-H-6
+\begin{aligned}
+F = \mathsf{T} + \mathsf{N} + \mathsf{C} + \mathsf{O} + \mathsf{E} + \mathsf{I}, \qquad \mathsf{Darkfini}_{\mathrm{cat}} = \mu X.\, \bigl(1+F(X)\bigr)
+\end{aligned}
+% F-H-7
+\begin{aligned}
+\mathcal{D} = \mathrm{FreeOperad}\bigl(\mathsf{T},\mathsf{N},\mathsf{C},\mathsf{O},\mathsf{E},\mathsf{I},\mathsf{X}\bigr), \qquad \mathsf{Chain} = \mathrm{Tree}(\mathcal{D})
+\end{aligned}
+% F-H-8
+\begin{aligned}
+\tau_{\mathrm{type}\to\mathrm{cat}} &: \mathsf{Sem}_{\mathrm{type}} \to \mathsf{Sem}_{\mathrm{cat}}, \\
+\tau_{\mathrm{cat}\to\mathrm{op}} &: \mathsf{Sem}_{\mathrm{cat}} \to \mathsf{Sem}_{\mathrm{op}}, \\
+\tau_{\mathrm{op}\to\mathrm{modal}} &: \mathsf{Sem}_{\mathrm{op}} \to \mathsf{Sem}_{\mathrm{modal}}.
+\end{aligned}
+
+% LAYER: Met
+% F-N-1
+\begin{aligned}
+\mathrm{rumor}(c)=1 \;\Longrightarrow\; \mathrm{adm}(c)=0
+\end{aligned}
+% F-N-2
+\begin{aligned}
+E(c)<4 \;\Longrightarrow\; \mathrm{adm}(c)=0
+\end{aligned}
+% F-N-3
+\begin{aligned}
+R(\pi_c)=0 \;\Longrightarrow\; \mathrm{adm}(c)=0
+\end{aligned}
+% F-N-4
+\begin{aligned}
+\beta(c)=\bot \;\Longrightarrow\; \mathrm{adm}(c)=0
+\end{aligned}
+% F-N-5
+\begin{aligned}
+\mathrm{Obs}(S)\cap\mathrm{Payload}(\partial S) = \emptyset
+\end{aligned}
+% F-N-6
+\begin{aligned}
+\mathrm{work\_out} \le \mathrm{capacity\_in}
+\end{aligned}
+% F-N-7
+\begin{aligned}
+\mathrm{source}(S) = 0
+\end{aligned}
+
+% LAYER: App
+% F-A-1
+\begin{aligned}
+\mathcal{B}_t = \bigl(G_t,\;C_t,\;P_t,\;F_t\bigr)
+\end{aligned}
+% F-A-2
+\begin{aligned}
+G_t = \bigl(V_t,\;E_t,\;A_t,\;T_t\bigr)
+\end{aligned}
+% F-A-3
+\begin{aligned}
+\mathcal{B}^{\star}_t = \bigl(G_t,\;C_t,\;P_t,\;F_t,\;\mathcal{N}_t,\;\mathcal{T}_t,\;\mathcal{R}_t,\;\mathcal{M}_t,\;\Pi_t\bigr)
+\end{aligned}
+% F-A-4
+\begin{aligned}
+\mathcal{N}_t = \{n_i\}
+\end{aligned}
+% F-A-5
+\begin{aligned}
+n_i = \bigl(\mathrm{id}_i,\;\mu_i,\;\pi_i,\;\omega_i,\;\tau_i\bigr)
+\end{aligned}
+% F-A-6
+\begin{aligned}
+\mathcal{T}_t = \bigl(\mathcal{F}_t,\;\rho_t,\;\Lambda_t,\;\mathrm{reach}_t\bigr)
+\end{aligned}
+% F-A-7
+\begin{aligned}
+\mathcal{R}_t = \bigl(\mathrm{provider}_t,\;\rho_t^{\mathrm{res}},\;\kappa_t^{\mathrm{res}},\;\mathrm{scope}_t\bigr)
+\end{aligned}
+% F-A-8
+\begin{aligned}
+\mathcal{M}_t = \bigl(\mathrm{ipc}_t,\;\mathrm{mpki}_t,\;\mathrm{bw}_t,\;\mathrm{cycles}_t\bigr)
+\end{aligned}
+% F-A-9
+\begin{aligned}
+\Pi_t = \bigl(\text{induction profile},\;\text{NAS step},\;\text{transport step},\;\text{draw decision}\bigr)
+\end{aligned}
+% F-B-1
+\begin{aligned}
+\forall n\in\mathcal{N}_t :\quad n\in\mathcal{N}_{t-1} \;\lor\; \mathrm{spawn}(n)
+\end{aligned}
+% F-B-2
+\begin{aligned}
+\mathrm{id}(\alpha_t)=\mathrm{id}(\alpha_{t-1}) \;\Longrightarrow\; \mu(\alpha_t)\supseteq\mu(\alpha_{t-1})
+\end{aligned}
+% F-B-3
+\begin{aligned}
+\alpha\notin\mathcal{A}_{t+1} \;\Longrightarrow\; \mathrm{retire}(\alpha)\in\Delta_t
+\end{aligned}
+% F-B-4
+\begin{aligned}
+E_t = E_t^{\mathrm{obs}} \;\cup\; E_t^{\mathrm{gen}}
+\end{aligned}
+% F-B-5
+\begin{aligned}
+E_t^{\mathrm{gen}} = \{(u,v):\alpha_u\text{ chose }\alpha_v\}
+\end{aligned}
+% F-B-6
+\begin{aligned}
+\mathrm{CG}(\alpha) = \bigl(\text{adaptive }\pi\bigr) \;\land\; \bigl(\text{hard envelope }\mathcal{E}\bigr)
+\end{aligned}
+% F-B-7
+\begin{aligned}
+\forall\alpha :\quad \pi(\alpha)\in\mathcal{E}
+\end{aligned}
+% F-C-1
+\begin{aligned}
+\mathcal{V}_t(\tau) = \int_0^{\tau} \frac{\rho_t(\lambda)+\rho_t^{\mathrm{res}}(\lambda)}{1+\kappa_t(\lambda)+\kappa_t^{\mathrm{res}}(\lambda)} \,d\lambda
+\end{aligned}
+% F-C-2
+\begin{aligned}
+D_t = \mathcal{V}_t(\tau_2) - \mathcal{V}_t^{\mathrm{local}}
+\end{aligned}
+% F-C-3
+\begin{aligned}
+N_{\max} = \exp\!\left(\frac{\tau_2}{\Lambda_0}\right)
+\end{aligned}
+% F-C-4
+\begin{aligned}
+\mathrm{reach}_t = \mathbf{1}\!\left[\lambda_{\min}(\mathcal{T}_t) \ge \varepsilon\,\rho(\mathcal{T}_t)\right]
+\end{aligned}
+% F-C-5
+\begin{aligned}
+L(a) \le \tau_2
+\end{aligned}
+% F-C-6
+\begin{aligned}
+\mathrm{Loss}(x) = \begin{cases} \bot, & L(x)>\tau_2,\\ 0, & \text{otherwise} \end{cases}
+\end{aligned}
+% F-C-7
+\begin{aligned}
+\mathrm{Retry}(x) = 0 \quad\text{for every }x\text{ past }\tau_2
+\end{aligned}
+% F-C-8
+\begin{aligned}
+\mathrm{miss}(x) \;\Longrightarrow\; x\notin\mathcal{B}_{t+1}
+\end{aligned}
+% F-C-9
+\begin{aligned}
+F(a) = \bigl(1-E_{\mathrm{log}}(a)\bigr) + \lambda\left[1-\frac{L(a)}{\tau_2}\right]_{+}
+\end{aligned}
+% F-C-10
+\begin{aligned}
+a^{\star} = \arg\max_{a\in\mathcal{A}} F(a), \quad \text{s.t.}\quad \mathrm{size}(a)\le H,\; \mathrm{acc}(a)\ge\mathrm{acc}_0,\; L(a)\le\tau_2
+\end{aligned}
+% F-C-11
+\begin{aligned}
+t_g^{\star} = \arg\max_{t_g\in\mathcal{T}_{\mathrm{arch}}} \mathcal{V}_{t_g}(\tau_2), \quad \text{s.t.}\quad \mathrm{reach}(t_g)=1
+\end{aligned}
+% F-D-1
+\begin{aligned}
+\frac{\partial F}{\partial t_g} = \frac{\partial F}{\partial L(a)} \cdot \frac{\partial L(a)}{\partial \Lambda_0} \cdot \frac{\partial \Lambda_0}{\partial t_g}
+\end{aligned}
+% F-L-1
+\begin{aligned}
+\mathcal{L} = \bigl(\mathcal{L}_{\mathrm{coh}},\; \mathcal{L}_{\mathrm{class}}\bigr)
+\end{aligned}
+% F-L-2
+\begin{aligned}
+\forall r\in\mathcal{L}_{\mathrm{coh}} :\quad \mathrm{deadline}(r)=\tau_r \;\land\; \mathrm{loss}(r)\text{ irreversible}
+\end{aligned}
+% F-L-3
+\begin{aligned}
+\mathcal{L}_{\mathrm{class}}\text{ recomputes every state from neighbors}
+\end{aligned}
+% F-L-4
+\begin{aligned}
+\mathcal{L}_{\mathrm{coh}}\text{ cannot function without } \mathcal{L}_{\mathrm{class}}
+\end{aligned}
+% F-L-5
+\begin{aligned}
+\mathcal{L}_{\mathrm{class}}\text{ is unaware of } \mathcal{L}_{\mathrm{coh}}
+\end{aligned}
+% F-L-6
+\begin{aligned}
+\mathrm{Obs}(\mathcal{L}_{\mathrm{class}}) \cap \mathrm{Payload}(\mathcal{L}_{\mathrm{coh}}) = \emptyset
+\end{aligned}
+
+% LAYER: Align
+% F-I-1
+\begin{aligned}
+\mathcal{A}_{\mathrm{align}} = \mathrm{Arr}(\mathcal{D})
+\end{aligned}
+% F-I-2
+\begin{aligned}
+\mathrm{Align}_{I}(\Gamma) \;\Longleftrightarrow\; \forall s\in\mathrm{dom}(\Gamma):\; I(\Gamma(s))=I(s)
+\end{aligned}
+% F-I-3
+\begin{aligned}
+\mathcal{A}_{I} = \left\{ \Gamma\in\mathrm{Arr}(\mathcal{D}) : \mathrm{Align}_{I}(\Gamma) \right\}
+\end{aligned}
+% F-I-4
+\begin{aligned}
+\mathcal{A}_{\mathrm{threshold}} = \mathsf{T}\diamond\mathsf{I}
+\end{aligned}
+% F-I-5
+\begin{aligned}
+\mathcal{A}_{\mathrm{nesting}} = \mathsf{N}\diamond\mathsf{E}
+\end{aligned}
+% F-I-6
+\begin{aligned}
+\mathcal{A}_{\mathrm{aggregation}} = \mathsf{C}\diamond\mathsf{O}
+\end{aligned}
+% F-I-7
+\begin{aligned}
+\mathcal{A}_{\mathrm{opacity}} = \mathsf{O}\diamond\mathsf{X}
+\end{aligned}
+% F-I-8
+\begin{aligned}
+\mathcal{A}_{\mathrm{embedding}} = \mathsf{E}\diamond\mathsf{T}
+\end{aligned}
+% F-I-9
+\begin{aligned}
+\mathcal{A}_{\mathrm{accumulation}} = \mathsf{I}\diamond\mathsf{C}
+\end{aligned}
+% F-I-10
+\begin{aligned}
+\mathcal{A}_{\mathrm{terminal}} = \mathsf{X}\diamond\mathsf{N}
+\end{aligned}
+% F-I-11
+\begin{aligned}
+\mathcal{A}_{\mathrm{self}} = \mathsf{E}\diamond\mathsf{E}
+\end{aligned}
+% F-I-12
+\begin{aligned}
+\mathcal{A}_{\mathrm{align}} = \bigcup_{I\in\mathcal{I}} \mathcal{A}_{I}
+\end{aligned}
+% F-I-13
+\begin{aligned}
+\mathcal{T}_{\mathrm{align}} : \mathcal{A}_{I_1} \times \mathcal{A}_{I_2} \to \mathcal{A}_{I_1\circ I_2}
+\end{aligned}
+
+% LAYER: Gate
+% F-A-0
+\begin{aligned}
+\mathfrak{D} = \bigl(\mathsf{Syn},\;\mathsf{Sem},\;\mathsf{Met},\;\mathsf{App},\;\mathsf{Align},\;\mathsf{Gate}\bigr)
+\end{aligned}
+% F-E-1
+\begin{aligned}
+\Delta\mathrm{ipc} = \mathrm{ipc}_{\mathrm{draw}} - \mathrm{ipc}_{\mathrm{local}} \ge \delta_{\mathrm{vpower}}
+\end{aligned}
+% F-E-2
+\begin{aligned}
+\Delta\mathrm{bw} = \mathrm{bw}_{\mathrm{draw}} - \mathrm{bw}_{\mathrm{local}} \ge \delta_{\mathrm{vpower}}
+\end{aligned}
+% F-E-3
+\begin{aligned}
+\mathrm{AT} = \bigl(m_{\mathrm{draw}}-m_{\mathrm{local}}\bigr) \ge \delta
+\end{aligned}
+% F-J-1
+\begin{aligned}
+\mathrm{Discovery} = \mu X.\; X \;\cup\; \mathrm{Enum}_{\le n}(\Sigma) \;\cup\; \mathrm{LeanProve}(X) \;\cup\; \mathrm{Witness}(X)
+\end{aligned}
+% F-J-2
+\begin{aligned}
+\mathrm{NewAlignment} = \Gamma\notin X \;\land\; \mathrm{Align}_{I}(\Gamma) \;\land\; \mathrm{Gate}(\Gamma)=1
+\end{aligned}
+% F-J-3
+\begin{aligned}
+\mathrm{Next} = \mathrm{Select}\bigl(\mathrm{Discovery}\setminus X\bigr)
+\end{aligned}
+% F-J-4
+\begin{aligned}
+r = \bigl(\mathrm{id},\; \mathrm{layer},\; \mathrm{chain},\; \mathrm{invariant},\; \mathrm{witness},\; \mathrm{status},\; \mathrm{reason}\bigr)
+\end{aligned}
+% F-J-5
+\begin{aligned}
+\mathrm{adm}(c) = \mathbf{1}\!\left[ E(c)=4 \;\land\; R(\pi_c)=1 \;\land\; \exists r\in H: r.n=c \;\land\; r.v\neq\bot \right]
+\end{aligned}
+% F-K-1
+\begin{aligned}
+R(\pi)=1 \;\Longleftrightarrow\; \exists s_1,s_2\in\mathrm{Seeds}: \bigl|\beta(\pi(s_1))-\beta(\pi(s_2))\bigr| \le\varepsilon
+\end{aligned}
+% F-K-2
+\begin{aligned}
+E(c) \in\{0,1,2,3,4\}
+\end{aligned}
+% F-K-3
+\begin{aligned}
+\mathrm{adm}(c) \;\Longleftrightarrow\; E(c)=4 \;\land\; R(\pi_c)=1 \;\land\; \exists r\in H: r.n=c\land r.v\neq\bot
+\end{aligned}
+% F-K-4
+\begin{aligned}
+\mathrm{rumor}(c) \;\Longleftrightarrow\; \neg\exists r\in H: r.n=c\land r.v\neq\bot
+\end{aligned}
+% F-K-5
+\begin{aligned}
+H = \{(n_k,v_k,e_k)\}_{k=1}^{m}
+\end{aligned}
+% F-K-6
+\begin{aligned}
+\forall k :\quad (v_k\neq\bot)\lor(e_k\neq\bot)
+\end{aligned}
+% F-K-7
+\begin{aligned}
+\sigma_{t+1} = \Phi(\sigma_t,\Delta_t)
+\end{aligned}
+% F-K-8
+\begin{aligned}
+\mathrm{Loss}(x)=\bot \;\Longleftrightarrow\; L(x)>\tau
+\end{aligned}
+% F-K-9
+\begin{aligned}
+\mathrm{hard}(\kappa) \;\Longleftrightarrow\; \neg\kappa\Rightarrow\mathrm{Loss}=\bot
+\end{aligned}
+% F-K-10
+\begin{aligned}
+\mathrm{soft}(\kappa) \;\Longleftrightarrow\; \neg\kappa\Rightarrow\mathrm{Penalty}>0
+\end{aligned}
+% F-K-11
+\begin{aligned}
+\mathrm{dead}(\mathcal{B}) \;\Longleftrightarrow\; \partial S=\emptyset \;\land\; \mathrm{activity}(\mathcal{B})=0
+\end{aligned}
+% F-K-12
+\begin{aligned}
+\mathrm{alive}(S) \;\Longleftrightarrow\; \neg\mathrm{dead}(\mathcal{B})
+\end{aligned}
+% F-M-1
+\begin{aligned}
+\mathrm{verify}(\tau)=1 \;\Longleftrightarrow\; \text{under }I_t: \mathrm{miss\_rate}(L\le\tau)\le\varepsilon
+\end{aligned}
+% F-M-2
+\begin{aligned}
+\mathrm{Attr}(\mathcal{B}) = \lim_{n\to\infty}I^n(\mathcal{B})
+\end{aligned}
+% F-M-3
+\begin{aligned}
+\mathrm{FailModes} = \{ \mathrm{deadline\_refused},\; \mathrm{power\_unmeasured},\; \mathrm{transport\_unreachable},\; \mathrm{no\_admissible\_genome},\; \mathrm{perf\_unavailable} \}
+\end{aligned}
+% F-M-4
+\begin{aligned}
+\mathrm{adopt}(S)=1 \;\Longleftrightarrow\; \forall s\in\mathrm{Sym}: \beta_S(s)\neq\bot \;\lor\; s\in\mathrm{unbound}(S)\text{ reported}
+\end{aligned}
+% F-M-5
+\begin{aligned}
+\mathrm{adopt\_one}(S,c) = \text{add row }r=(c,v,e)\text{ to }H
+\end{aligned}
+
+\end{document}
