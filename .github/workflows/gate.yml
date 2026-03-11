@@ -1,0 +1,53 @@
+name: gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install pyyaml
+
+      # The Lean toolchain is pinned in metamathematics/lean/lean-toolchain.
+      # elan is installed with no default and the pinned version is then made
+      # the default, so the gate and a local `make gate` run the same Lean.
+      - name: Install Lean 4 (pinned)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          # $GITHUB_PATH only affects later steps; the rest of this step needs
+          # elan on PATH right now.
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd metamathematics/lean
+          elan toolchain install "$(cat lean-toolchain)"
+          elan default "$(cat lean-toolchain)"
+          lean --version
+
+      - name: Run the gate
+        run: make gate
+
+      # The README must be exactly what the registry and gate produce. A diff
+      # means a claim drifted from its evidence.
+      - name: Regenerate README
+        run: make readme
+
+      - name: README must match the gate
+        run: git diff --exit-code README.md spec/registry.yaml
+
+      - name: Upload gate table
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-status
+          path: gates/status.json
