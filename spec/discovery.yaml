@@ -1,0 +1,55 @@
+version: 2
+# The discovery operator and the gate row. A gate row is the atomic unit of
+# discovery: nothing enters the table without one.
+
+discovery:
+  latex: "\\mathrm{Discovery} = \\mu X.\\; X \\;\\cup\\; \\mathrm{Enum}_{\\le n}(\\Sigma) \\;\\cup\\; \\mathrm{LeanProve}(X) \\;\\cup\\; \\mathrm{Witness}(X)"
+  formula: F-079
+  step:
+    latex: "X_{k+1} = X_k \\;\\cup\\; \\mathrm{Enum}_{\\le n}(\\Sigma) \\;\\cup\\; \\mathrm{LeanProve}(X_k) \\;\\cup\\; \\mathrm{Witness}(X_k)"
+    formula: F-079
+  fixpoint:
+    latex: "X_{\\infty} = \\bigcup_{k<\\omega}X_k"
+    formula: F-079
+  new_alignment:
+    latex: "\\mathrm{NewAlignment} = \\Gamma\\notin X \\;\\land\\; \\mathrm{Align}_{I}(\\Gamma) \\;\\land\\; \\mathrm{Gate}(\\Gamma)=1"
+    formula: F-080
+  next:
+    latex: "\\mathrm{Next} = \\mathrm{Select}\\bigl(\\mathrm{Discovery}\\setminus X\\bigr)"
+    formula: F-081
+  implementation:
+    enumerate: discovery/enumerate.py
+    filter: discovery/filter.py
+    prove: discovery/prove.py
+
+gate:
+  row:
+    latex: "r = \\bigl(\\mathrm{id},\\; \\mathrm{layer},\\; \\mathrm{chain},\\; \\mathrm{invariant},\\; \\mathrm{witness},\\; \\mathrm{status},\\; \\mathrm{reason}\\bigr)"
+    formula: F-082
+  table:
+    latex: "H = \\{(n_k,v_k,e_k)\\}_{k=1}^{m}"
+    formula: F-088
+  acceptance:
+    latex: "\\forall k :\\quad (v_k\\neq\\bot)\\lor(e_k\\neq\\bot)"
+    formula: F-089
+  admissible:
+    latex: "\\mathrm{adm}(c) = \\mathbf{1}\\!\\left[ E(c)=4 \\;\\land\\; R(\\pi_c)=1 \\;\\land\\; \\exists r\\in H: r.n=c \\;\\land\\; r.v\\neq\\bot \\right]"
+    formula: F-083
+  rumor:
+    latex: "\\mathrm{rumor}(c) \\;\\Longleftrightarrow\\; \\neg\\exists r\\in H: r.n=c\\land r.v\\neq\\bot"
+    formula: F-087
+  evidence_levels:
+    latex: "E(c) \\in\\{0,1,2,3,4\\}"
+    formula: F-085
+  reproducibility:
+    latex: "R(\\pi)=1 \\;\\Longleftrightarrow\\; \\exists s_1,s_2\\in\\mathrm{Seeds}: \\bigl|\\beta(\\pi(s_1))-\\beta(\\pi(s_2))\\bigr| \\le\\varepsilon"
+    formula: F-084
+  equivalence:
+    latex: "\\mathrm{adm}(c) \\;\\Longleftrightarrow\\; E(c)=4 \\;\\land\\; R(\\pi_c)=1 \\;\\land\\; \\exists r\\in H: r.n=c\\land r.v\\neq\\bot"
+    formula: F-086
+  fail_modes:
+    latex: "\\mathrm{FailModes} = \\{ \\mathrm{deadline\\_refused},\\; \\mathrm{power\\_unmeasured},\\; \\mathrm{transport\\_unreachable},\\; \\mathrm{no\\_admissible\\_genome},\\; \\mathrm{perf\\_unavailable} \\}"
+    formula: F-098
+  adoption:
+    latex: "\\mathrm{adopt\\_one}(S,c) = \\text{add row }r=(c,v,e)\\text{ to }H"
+    formula: F-100
