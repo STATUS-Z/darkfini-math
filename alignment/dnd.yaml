@@ -1,0 +1,21 @@
+version: 1
+# The D&D alignment partition: nine cells over two predicates.
+#
+#   law  = Align_I in {-1, 0, +1}   (Chaos / Neutral / Law)
+#   good = DeltaV in {-1, 0, +1}    (Evil / Neutral / Good)
+#
+# Each cell names a chain from the seven operators. The gate checks that every
+# chain is well-formed and that each cell has a row.
+predicates:
+  law: {high: "Align_I = +1", low: "Align_I = -1"}
+  good: {high: "DeltaV > 0", low: "DeltaV < 0"}
+cells:
+  LG: {chain: [T, I], law: +1, good: +1}
+  NG: {chain: [T],    law:  0, good: +1}
+  CG: {chain: [E, T], law: -1, good: +1}
+  LN: {chain: [N, E], law: +1, good:  0}
+  TN: {chain: [],     law:  0, good:  0}
+  CN: {chain: [N],    law: -1, good:  0}
+  LE: {chain: [C, O], law: +1, good: -1}
+  NE: {chain: [C],    law:  0, good: -1}
+  CE: {chain: [O],    law: -1, good: -1}
