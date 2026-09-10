@@ -1,0 +1,60 @@
+version: 2
+# The alignment system: the category of composable Darkfini pairs whose
+# composite preserves a named invariant. Derived, not axiomatic.
+system:
+  latex: "\\mathcal{A}_{\\mathrm{align}} = \\mathrm{Arr}(\\mathcal{D})"
+  formula: F-062
+  predicate:
+    latex: "\\mathrm{Align}_{I}(\\Gamma) \\;\\Longleftrightarrow\\; \\forall s\\in\\mathrm{dom}(\\Gamma):\\; I(\\Gamma(s))=I(s)"
+    formula: F-063
+  object:
+    latex: "\\mathcal{A}_{I} = \\left\\{ \\Gamma\\in\\mathrm{Arr}(\\mathcal{D}) : \\mathrm{Align}_{I}(\\Gamma) \\right\\}"
+    formula: F-064
+  union:
+    latex: "\\mathcal{A}_{\\mathrm{align}} = \\bigcup_{I\\in\\mathcal{I}} \\mathcal{A}_{I}"
+    formula: F-073
+  tensor:
+    latex: "\\mathcal{T}_{\\mathrm{align}} : \\mathcal{A}_{I_1} \\times \\mathcal{A}_{I_2} \\to \\mathcal{A}_{I_1\\circ I_2}"
+    formula: F-074
+
+families:
+  - name: threshold
+    chain: [T, I]
+    formula: F-065
+    document: alignment/threshold.md
+    invariant: "the constraint sign change is preserved"
+  - name: nesting
+    chain: [N, E]
+    formula: F-066
+    document: alignment/nesting.md
+    invariant: "indistinguishability of the inner level is preserved"
+  - name: aggregation
+    chain: [C, O]
+    formula: F-067
+    document: alignment/aggregation.md
+    invariant: "total content of the aggregate is conserved"
+  - name: opacity
+    chain: [O, X]
+    formula: F-068
+    document: alignment/opacity.md
+    invariant: "the absence of a non-trivial stabilizer is preserved"
+  - name: embedding
+    chain: [E, T]
+    formula: F-069
+    document: alignment/embedding.md
+    invariant: "endogenous change does not break the host world"
+  - name: accumulation
+    chain: [I, C]
+    formula: F-070
+    document: alignment/accumulation.md
+    invariant: "the accumulated sum is order-invariant"
+  - name: terminal
+    chain: [X, N]
+    formula: F-071
+    document: alignment/terminal.md
+    invariant: "exit-freedom survives nesting"
+  - name: self
+    chain: [E, E]
+    formula: F-072
+    document: alignment/system.md
+    invariant: "an embedded element driving an embedded element"
