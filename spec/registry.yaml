@@ -1,0 +1,849 @@
+version: 2
+palette:
+  Syn: '#007ec6'
+  Sem: '#8b5cf6'
+  Met: '#d4a017'
+  App: '#2da44e'
+  Align: '#fe7d37'
+  Gate: '#cf222e'
+formulas:
+- id: F-001
+  gate: F-001
+  layer: Syn
+  latex: '\begin{aligned}
+
+    \mathrm{GeYang}(S,G)=1 \;\Longleftrightarrow\; \mathrm{internal}(S) \;\land\;
+    \mathrm{own\_mechanisms}(S) \;\land\; \mathrm{override\_intent}(G,S)
+
+    \end{aligned}'
+- id: F-002
+  gate: F-002
+  layer: Syn
+  latex: '\begin{aligned}
+
+    \mathsf{T}:\quad \exists d^{\star}>0 : \mathrm{constraint}(S,d^{\star})=0
+
+    \end{aligned}'
+- id: F-003
+  gate: F-003
+  layer: Syn
+  latex: '\begin{aligned}
+
+    \mathsf{N}:\quad \exists f:\Sigma\to\Sigma : f(\sigma)\subset\sigma \;\land\;
+    \mathrm{indist}(f(\sigma),\sigma)=1
+
+    \end{aligned}'
+- id: F-004
+  gate: F-004
+  layer: Syn
+  latex: '\begin{aligned}
+
+    \mathsf{C}:\quad \Gamma(\mathcal{C}_{i_1},\dots,\mathcal{C}_{i_n}) = \sum_k\mathcal{C}_{i_k}
+
+    \end{aligned}'
+- id: F-005
+  gate: F-005
+  layer: Syn
+  latex: '\begin{aligned}
+
+    \mathsf{O}:\quad \mathrm{NoCloning}(\psi)=1 \;\Longrightarrow\; \forall\mathcal{O}:
+    \mathcal{O}(\psi)=\psi \;\Longrightarrow\; \mathcal{O}=\mathbb{I}
+
+    \end{aligned}'
+- id: F-006
+  gate: F-006
+  layer: Syn
+  latex: '\begin{aligned}
+
+    \mathsf{E}:\quad \gamma\in\Sigma \;\land\; \mathrm{behavior}(\gamma,\Sigma)\to\mathrm{desired}
+
+    \end{aligned}'
+- id: F-007
+  gate: F-007
+  layer: Syn
+  latex: '\begin{aligned}
+
+    \mathsf{I}:\quad \Sigma_T = \Delta_T\circ\dots\circ\Delta_1(\Sigma_0)
+
+    \end{aligned}'
+- id: F-008
+  gate: F-008
+  layer: Syn
+  latex: '\begin{aligned}
+
+    \mathsf{X}:\quad \mathrm{exit}(\Sigma^{\star})=\bot \;\land\; \Sigma^{\star} =
+    \lim_{t\to\infty}\Sigma_t
+
+    \end{aligned}'
+- id: F-009
+  gate: F-009
+  layer: Syn
+  latex: '\begin{aligned}
+
+    \mathsf{Chain} ::= \epsilon \mid \mathsf{T}\,\mathsf{Chain} \mid \mathsf{N}\,\mathsf{Chain}
+    \mid \mathsf{C}\,\mathsf{Chain} \mid \mathsf{O}\,\mathsf{Chain} \mid \mathsf{E}\,\mathsf{Chain}
+    \mid \mathsf{I}\,\mathsf{Chain} \mid \mathsf{X}
+
+    \end{aligned}'
+- id: F-010
+  gate: F-010
+  layer: Syn
+  latex: '\begin{aligned}
+
+    \mathsf{Darkfini} = \left\langle \mathsf{T},\mathsf{N},\mathsf{C},\mathsf{O},\mathsf{E},\mathsf{I},\mathsf{X}
+    \right\rangle
+
+    \end{aligned}'
+- id: F-011
+  gate: F-011
+  layer: Syn
+  latex: '\begin{aligned}
+
+    x,y\in\mathsf{Darkfini} \;\Longrightarrow\; x\circ y\in\mathsf{Darkfini}
+
+    \end{aligned}'
+- id: F-012
+  gate: F-012
+  layer: Syn
+  latex: '\begin{aligned}
+
+    \forall x\in\mathsf{Darkfini} :\quad x = \Gamma_k\circ\dots\circ\Gamma_1 \;\land\;
+    \Gamma_i \in \{\mathsf{T},\mathsf{N},\mathsf{C},\mathsf{O},\mathsf{E},\mathsf{I},\mathsf{X}\}
+
+    \end{aligned}'
+- id: F-013
+  gate: F-013
+  layer: Sem
+  latex: '\begin{aligned}
+
+    \mathsf{Sem}_{\mathrm{type}} : \mathsf{Chain}\to\mathsf{Type}
+
+    \end{aligned}'
+- id: F-014
+  gate: F-014
+  layer: Sem
+  latex: '\begin{aligned}
+
+    \mathsf{Sem}_{\mathrm{cat}} : \mathcal{C}\to\mathcal{C}
+
+    \end{aligned}'
+- id: F-015
+  gate: F-015
+  layer: Sem
+  latex: '\begin{aligned}
+
+    \mathsf{Sem}_{\mathrm{op}} : \mathsf{Tree}\to\mathsf{Tree}
+
+    \end{aligned}'
+- id: F-016
+  gate: F-016
+  layer: Sem
+  latex: '\begin{aligned}
+
+    \mathsf{Sem}_{\mathrm{modal}} : \mathsf{Formula}\to\mathsf{Formula}
+
+    \end{aligned}'
+- id: F-017
+  gate: F-017
+  layer: Sem
+  latex: '\begin{aligned}
+
+    \tau_{ij} : \mathsf{Sem}_i \to \mathsf{Sem}_j \quad\text{type-preserving translation}
+
+    \end{aligned}'
+- id: F-018
+  gate: F-018
+  layer: Sem
+  latex: '\begin{aligned}
+
+    F = \mathsf{T} + \mathsf{N} + \mathsf{C} + \mathsf{O} + \mathsf{E} + \mathsf{I},
+    \qquad \mathsf{Darkfini}_{\mathrm{cat}} = \mu X.\, \bigl(1+F(X)\bigr)
+
+    \end{aligned}'
+- id: F-019
+  gate: F-019
+  layer: Sem
+  latex: '\begin{aligned}
+
+    \mathcal{D} = \mathrm{FreeOperad}\bigl(\mathsf{T},\mathsf{N},\mathsf{C},\mathsf{O},\mathsf{E},\mathsf{I},\mathsf{X}\bigr),
+    \qquad \mathsf{Chain} = \mathrm{Tree}(\mathcal{D})
+
+    \end{aligned}'
+- id: F-020
+  gate: F-020
+  layer: Sem
+  latex: '\begin{aligned}
+
+    \tau_{\mathrm{type}\to\mathrm{cat}} &: \mathsf{Sem}_{\mathrm{type}} \to \mathsf{Sem}_{\mathrm{cat}},
+    \\
+
+    \tau_{\mathrm{cat}\to\mathrm{op}} &: \mathsf{Sem}_{\mathrm{cat}} \to \mathsf{Sem}_{\mathrm{op}},
+    \\
+
+    \tau_{\mathrm{op}\to\mathrm{modal}} &: \mathsf{Sem}_{\mathrm{op}} \to \mathsf{Sem}_{\mathrm{modal}}.
+
+    \end{aligned}'
+- id: F-021
+  gate: F-021
+  layer: Met
+  latex: '\begin{aligned}
+
+    \mathrm{rumor}(c)=1 \;\Longrightarrow\; \mathrm{adm}(c)=0
+
+    \end{aligned}'
+- id: F-022
+  gate: F-022
+  layer: Met
+  latex: '\begin{aligned}
+
+    E(c)<4 \;\Longrightarrow\; \mathrm{adm}(c)=0
+
+    \end{aligned}'
+- id: F-023
+  gate: F-023
+  layer: Met
+  latex: '\begin{aligned}
+
+    R(\pi_c)=0 \;\Longrightarrow\; \mathrm{adm}(c)=0
+
+    \end{aligned}'
+- id: F-024
+  gate: F-024
+  layer: Met
+  latex: '\begin{aligned}
+
+    \beta(c)=\bot \;\Longrightarrow\; \mathrm{adm}(c)=0
+
+    \end{aligned}'
+- id: F-025
+  gate: F-025
+  layer: Met
+  latex: '\begin{aligned}
+
+    \mathrm{Obs}(S)\cap\mathrm{Payload}(\partial S) = \emptyset
+
+    \end{aligned}'
+- id: F-026
+  gate: F-026
+  layer: Met
+  latex: '\begin{aligned}
+
+    \mathrm{work\_out} \le \mathrm{capacity\_in}
+
+    \end{aligned}'
+- id: F-027
+  gate: F-027
+  layer: Met
+  latex: '\begin{aligned}
+
+    \mathrm{source}(S) = 0
+
+    \end{aligned}'
+- id: F-028
+  gate: F-028
+  layer: App
+  latex: '\begin{aligned}
+
+    \mathcal{B}_t = \bigl(G_t,\;C_t,\;P_t,\;F_t\bigr)
+
+    \end{aligned}'
+- id: F-029
+  gate: F-029
+  layer: App
+  latex: '\begin{aligned}
+
+    G_t = \bigl(V_t,\;E_t,\;A_t,\;T_t\bigr)
+
+    \end{aligned}'
+- id: F-030
+  gate: F-030
+  layer: App
+  latex: '\begin{aligned}
+
+    \mathcal{B}^{\star}_t = \bigl(G_t,\;C_t,\;P_t,\;F_t,\;\mathcal{N}_t,\;\mathcal{T}_t,\;\mathcal{R}_t,\;\mathcal{M}_t,\;\Pi_t\bigr)
+
+    \end{aligned}'
+- id: F-031
+  gate: F-031
+  layer: App
+  latex: '\begin{aligned}
+
+    \mathcal{N}_t = \{n_i\}
+
+    \end{aligned}'
+- id: F-032
+  gate: F-032
+  layer: App
+  latex: '\begin{aligned}
+
+    n_i = \bigl(\mathrm{id}_i,\;\mu_i,\;\pi_i,\;\omega_i,\;\tau_i\bigr)
+
+    \end{aligned}'
+- id: F-033
+  gate: F-033
+  layer: App
+  latex: '\begin{aligned}
+
+    \mathcal{T}_t = \bigl(\mathcal{F}_t,\;\rho_t,\;\Lambda_t,\;\mathrm{reach}_t\bigr)
+
+    \end{aligned}'
+- id: F-034
+  gate: F-034
+  layer: App
+  latex: '\begin{aligned}
+
+    \mathcal{R}_t = \bigl(\mathrm{provider}_t,\;\rho_t^{\mathrm{res}},\;\kappa_t^{\mathrm{res}},\;\mathrm{scope}_t\bigr)
+
+    \end{aligned}'
+- id: F-035
+  gate: F-035
+  layer: App
+  latex: '\begin{aligned}
+
+    \mathcal{M}_t = \bigl(\mathrm{ipc}_t,\;\mathrm{mpki}_t,\;\mathrm{bw}_t,\;\mathrm{cycles}_t\bigr)
+
+    \end{aligned}'
+- id: F-036
+  gate: F-036
+  layer: App
+  latex: '\begin{aligned}
+
+    \Pi_t = \bigl(\text{induction profile},\;\text{NAS step},\;\text{transport step},\;\text{draw
+    decision}\bigr)
+
+    \end{aligned}'
+- id: F-037
+  gate: F-037
+  layer: App
+  latex: '\begin{aligned}
+
+    \forall n\in\mathcal{N}_t :\quad n\in\mathcal{N}_{t-1} \;\lor\; \mathrm{spawn}(n)
+
+    \end{aligned}'
+- id: F-038
+  gate: F-038
+  layer: App
+  latex: '\begin{aligned}
+
+    \mathrm{id}(\alpha_t)=\mathrm{id}(\alpha_{t-1}) \;\Longrightarrow\; \mu(\alpha_t)\supseteq\mu(\alpha_{t-1})
+
+    \end{aligned}'
+- id: F-039
+  gate: F-039
+  layer: App
+  latex: '\begin{aligned}
+
+    \alpha\notin\mathcal{A}_{t+1} \;\Longrightarrow\; \mathrm{retire}(\alpha)\in\Delta_t
+
+    \end{aligned}'
+- id: F-040
+  gate: F-040
+  layer: App
+  latex: '\begin{aligned}
+
+    E_t = E_t^{\mathrm{obs}} \;\cup\; E_t^{\mathrm{gen}}
+
+    \end{aligned}'
+- id: F-041
+  gate: F-041
+  layer: App
+  latex: '\begin{aligned}
+
+    E_t^{\mathrm{gen}} = \{(u,v):\alpha_u\text{ chose }\alpha_v\}
+
+    \end{aligned}'
+- id: F-042
+  gate: F-042
+  layer: App
+  latex: '\begin{aligned}
+
+    \mathrm{CG}(\alpha) = \bigl(\text{adaptive }\pi\bigr) \;\land\; \bigl(\text{hard
+    envelope }\mathcal{E}\bigr)
+
+    \end{aligned}'
+- id: F-043
+  gate: F-043
+  layer: App
+  latex: '\begin{aligned}
+
+    \forall\alpha :\quad \pi(\alpha)\in\mathcal{E}
+
+    \end{aligned}'
+- id: F-044
+  gate: F-044
+  layer: App
+  latex: '\begin{aligned}
+
+    \mathcal{V}_t(\tau) = \int_0^{\tau} \frac{\rho_t(\lambda)+\rho_t^{\mathrm{res}}(\lambda)}{1+\kappa_t(\lambda)+\kappa_t^{\mathrm{res}}(\lambda)}
+    \,d\lambda
+
+    \end{aligned}'
+- id: F-045
+  gate: F-045
+  layer: App
+  latex: '\begin{aligned}
+
+    D_t = \mathcal{V}_t(\tau_2) - \mathcal{V}_t^{\mathrm{local}}
+
+    \end{aligned}'
+- id: F-046
+  gate: F-046
+  layer: App
+  latex: '\begin{aligned}
+
+    N_{\max} = \exp\!\left(\frac{\tau_2}{\Lambda_0}\right)
+
+    \end{aligned}'
+- id: F-047
+  gate: F-047
+  layer: App
+  latex: '\begin{aligned}
+
+    \mathrm{reach}_t = \mathbf{1}\!\left[\lambda_{\min}(\mathcal{T}_t) \ge \varepsilon\,\rho(\mathcal{T}_t)\right]
+
+    \end{aligned}'
+- id: F-048
+  gate: F-048
+  layer: App
+  latex: '\begin{aligned}
+
+    L(a) \le \tau_2
+
+    \end{aligned}'
+- id: F-049
+  gate: F-049
+  layer: App
+  latex: '\begin{aligned}
+
+    \mathrm{Loss}(x) = \begin{cases} \bot, & L(x)>\tau_2,\\ 0, & \text{otherwise}
+    \end{cases}
+
+    \end{aligned}'
+- id: F-050
+  gate: F-050
+  layer: App
+  latex: '\begin{aligned}
+
+    \mathrm{Retry}(x) = 0 \quad\text{for every }x\text{ past }\tau_2
+
+    \end{aligned}'
+- id: F-051
+  gate: F-051
+  layer: App
+  latex: '\begin{aligned}
+
+    \mathrm{miss}(x) \;\Longrightarrow\; x\notin\mathcal{B}_{t+1}
+
+    \end{aligned}'
+- id: F-052
+  gate: F-052
+  layer: App
+  latex: '\begin{aligned}
+
+    F(a) = \bigl(1-E_{\mathrm{log}}(a)\bigr) + \lambda\left[1-\frac{L(a)}{\tau_2}\right]_{+}
+
+    \end{aligned}'
+- id: F-053
+  gate: F-053
+  layer: App
+  latex: '\begin{aligned}
+
+    a^{\star} = \arg\max_{a\in\mathcal{A}} F(a), \quad \text{s.t.}\quad \mathrm{size}(a)\le
+    H,\; \mathrm{acc}(a)\ge\mathrm{acc}_0,\; L(a)\le\tau_2
+
+    \end{aligned}'
+- id: F-054
+  gate: F-054
+  layer: App
+  latex: '\begin{aligned}
+
+    t_g^{\star} = \arg\max_{t_g\in\mathcal{T}_{\mathrm{arch}}} \mathcal{V}_{t_g}(\tau_2),
+    \quad \text{s.t.}\quad \mathrm{reach}(t_g)=1
+
+    \end{aligned}'
+- id: F-055
+  gate: F-055
+  layer: App
+  latex: '\begin{aligned}
+
+    \frac{\partial F}{\partial t_g} = \frac{\partial F}{\partial L(a)} \cdot \frac{\partial
+    L(a)}{\partial \Lambda_0} \cdot \frac{\partial \Lambda_0}{\partial t_g}
+
+    \end{aligned}'
+- id: F-056
+  gate: F-056
+  layer: App
+  latex: '\begin{aligned}
+
+    \mathcal{L} = \bigl(\mathcal{L}_{\mathrm{coh}},\; \mathcal{L}_{\mathrm{class}}\bigr)
+
+    \end{aligned}'
+- id: F-057
+  gate: F-057
+  layer: App
+  latex: '\begin{aligned}
+
+    \forall r\in\mathcal{L}_{\mathrm{coh}} :\quad \mathrm{deadline}(r)=\tau_r \;\land\;
+    \mathrm{loss}(r)\text{ irreversible}
+
+    \end{aligned}'
+- id: F-058
+  gate: F-058
+  layer: App
+  latex: '\begin{aligned}
+
+    \mathcal{L}_{\mathrm{class}}\text{ recomputes every state from neighbors}
+
+    \end{aligned}'
+- id: F-059
+  gate: F-059
+  layer: App
+  latex: '\begin{aligned}
+
+    \mathcal{L}_{\mathrm{coh}}\text{ cannot function without } \mathcal{L}_{\mathrm{class}}
+
+    \end{aligned}'
+- id: F-060
+  gate: F-060
+  layer: App
+  latex: '\begin{aligned}
+
+    \mathcal{L}_{\mathrm{class}}\text{ is unaware of } \mathcal{L}_{\mathrm{coh}}
+
+    \end{aligned}'
+- id: F-061
+  gate: F-061
+  layer: App
+  latex: '\begin{aligned}
+
+    \mathrm{Obs}(\mathcal{L}_{\mathrm{class}}) \cap \mathrm{Payload}(\mathcal{L}_{\mathrm{coh}})
+    = \emptyset
+
+    \end{aligned}'
+- id: F-062
+  gate: F-062
+  layer: Align
+  latex: '\begin{aligned}
+
+    \mathcal{A}_{\mathrm{align}} = \mathrm{Arr}(\mathcal{D})
+
+    \end{aligned}'
+- id: F-063
+  gate: F-063
+  layer: Align
+  latex: '\begin{aligned}
+
+    \mathrm{Align}_{I}(\Gamma) \;\Longleftrightarrow\; \forall s\in\mathrm{dom}(\Gamma):\;
+    I(\Gamma(s))=I(s)
+
+    \end{aligned}'
+- id: F-064
+  gate: F-064
+  layer: Align
+  latex: '\begin{aligned}
+
+    \mathcal{A}_{I} = \left\{ \Gamma\in\mathrm{Arr}(\mathcal{D}) : \mathrm{Align}_{I}(\Gamma)
+    \right\}
+
+    \end{aligned}'
+- id: F-065
+  gate: F-065
+  layer: Align
+  latex: '\begin{aligned}
+
+    \mathcal{A}_{\mathrm{threshold}} = \mathsf{T}\diamond\mathsf{I}
+
+    \end{aligned}'
+- id: F-066
+  gate: F-066
+  layer: Align
+  latex: '\begin{aligned}
+
+    \mathcal{A}_{\mathrm{nesting}} = \mathsf{N}\diamond\mathsf{E}
+
+    \end{aligned}'
+- id: F-067
+  gate: F-067
+  layer: Align
+  latex: '\begin{aligned}
+
+    \mathcal{A}_{\mathrm{aggregation}} = \mathsf{C}\diamond\mathsf{O}
+
+    \end{aligned}'
+- id: F-068
+  gate: F-068
+  layer: Align
+  latex: '\begin{aligned}
+
+    \mathcal{A}_{\mathrm{opacity}} = \mathsf{O}\diamond\mathsf{X}
+
+    \end{aligned}'
+- id: F-069
+  gate: F-069
+  layer: Align
+  latex: '\begin{aligned}
+
+    \mathcal{A}_{\mathrm{embedding}} = \mathsf{E}\diamond\mathsf{T}
+
+    \end{aligned}'
+- id: F-070
+  gate: F-070
+  layer: Align
+  latex: '\begin{aligned}
+
+    \mathcal{A}_{\mathrm{accumulation}} = \mathsf{I}\diamond\mathsf{C}
+
+    \end{aligned}'
+- id: F-071
+  gate: F-071
+  layer: Align
+  latex: '\begin{aligned}
+
+    \mathcal{A}_{\mathrm{terminal}} = \mathsf{X}\diamond\mathsf{N}
+
+    \end{aligned}'
+- id: F-072
+  gate: F-072
+  layer: Align
+  latex: '\begin{aligned}
+
+    \mathcal{A}_{\mathrm{self}} = \mathsf{E}\diamond\mathsf{E}
+
+    \end{aligned}'
+- id: F-073
+  gate: F-073
+  layer: Align
+  latex: '\begin{aligned}
+
+    \mathcal{A}_{\mathrm{align}} = \bigcup_{I\in\mathcal{I}} \mathcal{A}_{I}
+
+    \end{aligned}'
+- id: F-074
+  gate: F-074
+  layer: Align
+  latex: '\begin{aligned}
+
+    \mathcal{T}_{\mathrm{align}} : \mathcal{A}_{I_1} \times \mathcal{A}_{I_2} \to
+    \mathcal{A}_{I_1\circ I_2}
+
+    \end{aligned}'
+- id: F-075
+  gate: F-075
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathfrak{D} = \bigl(\mathsf{Syn},\;\mathsf{Sem},\;\mathsf{Met},\;\mathsf{App},\;\mathsf{Align},\;\mathsf{Gate}\bigr)
+
+    \end{aligned}'
+- id: F-076
+  gate: F-076
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \Delta\mathrm{ipc} = \mathrm{ipc}_{\mathrm{draw}} - \mathrm{ipc}_{\mathrm{local}}
+    \ge \delta_{\mathrm{vpower}}
+
+    \end{aligned}'
+- id: F-077
+  gate: F-077
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \Delta\mathrm{bw} = \mathrm{bw}_{\mathrm{draw}} - \mathrm{bw}_{\mathrm{local}}
+    \ge \delta_{\mathrm{vpower}}
+
+    \end{aligned}'
+- id: F-078
+  gate: F-078
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{AT} = \bigl(m_{\mathrm{draw}}-m_{\mathrm{local}}\bigr) \ge \delta
+
+    \end{aligned}'
+- id: F-079
+  gate: F-079
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{Discovery} = \mu X.\; X \;\cup\; \mathrm{Enum}_{\le n}(\Sigma) \;\cup\;
+    \mathrm{LeanProve}(X) \;\cup\; \mathrm{Witness}(X)
+
+    \end{aligned}'
+- id: F-080
+  gate: F-080
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{NewAlignment} = \Gamma\notin X \;\land\; \mathrm{Align}_{I}(\Gamma) \;\land\;
+    \mathrm{Gate}(\Gamma)=1
+
+    \end{aligned}'
+- id: F-081
+  gate: F-081
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{Next} = \mathrm{Select}\bigl(\mathrm{Discovery}\setminus X\bigr)
+
+    \end{aligned}'
+- id: F-082
+  gate: F-082
+  layer: Gate
+  latex: '\begin{aligned}
+
+    r = \bigl(\mathrm{id},\; \mathrm{layer},\; \mathrm{chain},\; \mathrm{invariant},\;
+    \mathrm{witness},\; \mathrm{status},\; \mathrm{reason}\bigr)
+
+    \end{aligned}'
+- id: F-083
+  gate: F-083
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{adm}(c) = \mathbf{1}\!\left[ E(c)=4 \;\land\; R(\pi_c)=1 \;\land\; \exists
+    r\in H: r.n=c \;\land\; r.v\neq\bot \right]
+
+    \end{aligned}'
+- id: F-084
+  gate: F-084
+  layer: Gate
+  latex: '\begin{aligned}
+
+    R(\pi)=1 \;\Longleftrightarrow\; \exists s_1,s_2\in\mathrm{Seeds}: \bigl|\beta(\pi(s_1))-\beta(\pi(s_2))\bigr|
+    \le\varepsilon
+
+    \end{aligned}'
+- id: F-085
+  gate: F-085
+  layer: Gate
+  latex: '\begin{aligned}
+
+    E(c) \in\{0,1,2,3,4\}
+
+    \end{aligned}'
+- id: F-086
+  gate: F-086
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{adm}(c) \;\Longleftrightarrow\; E(c)=4 \;\land\; R(\pi_c)=1 \;\land\;
+    \exists r\in H: r.n=c\land r.v\neq\bot
+
+    \end{aligned}'
+- id: F-087
+  gate: F-087
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{rumor}(c) \;\Longleftrightarrow\; \neg\exists r\in H: r.n=c\land r.v\neq\bot
+
+    \end{aligned}'
+- id: F-088
+  gate: F-088
+  layer: Gate
+  latex: '\begin{aligned}
+
+    H = \{(n_k,v_k,e_k)\}_{k=1}^{m}
+
+    \end{aligned}'
+- id: F-089
+  gate: F-089
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \forall k :\quad (v_k\neq\bot)\lor(e_k\neq\bot)
+
+    \end{aligned}'
+- id: F-090
+  gate: F-090
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \sigma_{t+1} = \Phi(\sigma_t,\Delta_t)
+
+    \end{aligned}'
+- id: F-091
+  gate: F-091
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{Loss}(x)=\bot \;\Longleftrightarrow\; L(x)>\tau
+
+    \end{aligned}'
+- id: F-092
+  gate: F-092
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{hard}(\kappa) \;\Longleftrightarrow\; \neg\kappa\Rightarrow\mathrm{Loss}=\bot
+
+    \end{aligned}'
+- id: F-093
+  gate: F-093
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{soft}(\kappa) \;\Longleftrightarrow\; \neg\kappa\Rightarrow\mathrm{Penalty}>0
+
+    \end{aligned}'
+- id: F-094
+  gate: F-094
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{dead}(\mathcal{B}) \;\Longleftrightarrow\; \partial S=\emptyset \;\land\;
+    \mathrm{activity}(\mathcal{B})=0
+
+    \end{aligned}'
+- id: F-095
+  gate: F-095
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{alive}(S) \;\Longleftrightarrow\; \neg\mathrm{dead}(\mathcal{B})
+
+    \end{aligned}'
+- id: F-096
+  gate: F-096
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{verify}(\tau)=1 \;\Longleftrightarrow\; \text{under }I_t: \mathrm{miss\_rate}(L\le\tau)\le\varepsilon
+
+    \end{aligned}'
+- id: F-097
+  gate: F-097
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{Attr}(\mathcal{B}) = \lim_{n\to\infty}I^n(\mathcal{B})
+
+    \end{aligned}'
+- id: F-098
+  gate: F-098
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{FailModes} = \{ \mathrm{deadline\_refused},\; \mathrm{power\_unmeasured},\;
+    \mathrm{transport\_unreachable},\; \mathrm{no\_admissible\_genome},\; \mathrm{perf\_unavailable}
+    \}
+
+    \end{aligned}'
+- id: F-099
+  gate: F-099
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{adopt}(S)=1 \;\Longleftrightarrow\; \forall s\in\mathrm{Sym}: \beta_S(s)\neq\bot
+    \;\lor\; s\in\mathrm{unbound}(S)\text{ reported}
+
+    \end{aligned}'
+- id: F-100
+  gate: F-100
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{adopt\_one}(S,c) = \text{add row }r=(c,v,e)\text{ to }H
+
+    \end{aligned}'
