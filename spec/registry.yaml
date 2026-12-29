@@ -394,6 +394,7 @@ formulas:
     N_{\max} = \exp\!\left(\frac{\tau_2}{\Lambda_0}\right)
 
     \end{aligned}'
+  proof: 'Darkfini.Optimization.IsThroughputBound'
 - id: F-047
   gate: F-047
   layer: App
@@ -419,6 +420,7 @@ formulas:
     \end{cases}
 
     \end{aligned}'
+  proof: 'Darkfini.Optimization.loss'
 - id: F-050
   gate: F-050
   layer: App
@@ -427,6 +429,7 @@ formulas:
     \mathrm{Retry}(x) = 0 \quad\text{for every }x\text{ past }\tau_2
 
     \end{aligned}'
+  proof: 'Darkfini.Optimization.retry_is_zero'
 - id: F-051
   gate: F-051
   layer: App
@@ -443,6 +446,7 @@ formulas:
     F(a) = \bigl(1-E_{\mathrm{log}}(a)\bigr) + \lambda\left[1-\frac{L(a)}{\tau_2}\right]_{+}
 
     \end{aligned}'
+  proof: 'Darkfini.Optimization.fitness'
 - id: F-053
   gate: F-053
   layer: App
@@ -452,6 +456,7 @@ formulas:
     H,\; \mathrm{acc}(a)\ge\mathrm{acc}_0,\; L(a)\le\tau_2
 
     \end{aligned}'
+  proof: 'Darkfini.Optimization.IsArgmax'
 - id: F-054
   gate: F-054
   layer: App

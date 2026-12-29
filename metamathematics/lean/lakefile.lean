@@ -6,4 +6,9 @@ package «darkfini» where
 
 lean_lib «DarkfiniMath» where
   srcDir := "."
-  roots := #[`Darkfini, `Closure]
+  roots := #[`Darkfini, `Closure, `Optimization]
+
+@[default_target]
+lean_lib «DarkfiniAll» where
+  srcDir := "."
+  roots := #[`Darkfini, `Closure, `Optimization]
