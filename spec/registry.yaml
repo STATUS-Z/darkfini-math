@@ -801,6 +801,7 @@ formulas:
     \mathrm{activity}(\mathcal{B})=0
 
     \end{aligned}'
+  proof: 'Darkfini.Gates.dead'
 - id: F-095
   gate: F-095
   layer: Gate
@@ -809,6 +810,7 @@ formulas:
     \mathrm{alive}(S) \;\Longleftrightarrow\; \neg\mathrm{dead}(\mathcal{B})
 
     \end{aligned}'
+  proof: 'Darkfini.Gates.alive_iff_not_dead'
 - id: F-096
   gate: F-096
   layer: Gate
@@ -835,6 +837,7 @@ formulas:
     \}
 
     \end{aligned}'
+  proof: 'Darkfini.Gates.FailModes'
 - id: F-099
   gate: F-099
   layer: Gate
@@ -844,6 +847,7 @@ formulas:
     \;\lor\; s\in\mathrm{unbound}(S)\text{ reported}
 
     \end{aligned}'
+  proof: 'Darkfini.Gates.adopt'
 - id: F-100
   gate: F-100
   layer: Gate
@@ -852,3 +856,4 @@ formulas:
     \mathrm{adopt\_one}(S,c) = \text{add row }r=(c,v,e)\text{ to }H
 
     \end{aligned}'
+  proof: 'Darkfini.Gates.adopt_one'
