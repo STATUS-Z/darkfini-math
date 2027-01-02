@@ -149,10 +149,10 @@ def render(reg, gate):
         out.append(f"- {badge(cell, cell, pal['Align'])}")
     out.append("")
 
-    out.append("## Darkfinity\n")
+    out.append("## Darkfiniyn\n")
     out.append(
-        "Federated tool: `status-z/darkfinity`. "
-        "Run `darkfinity mcp` and `darkfinity detect <repo>`.\n"
+        "Federated tool: `status-z/darkfiniyn`. "
+        "Run `darkfiniyn mcp` and `darkfiniyn detect <repo>`.\n"
     )
 
     out.append("## Legacy\n")

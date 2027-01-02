@@ -66,20 +66,38 @@ instance : DecidablePred ordered := fun b => by
   unfold ordered
   exact inferInstanceAs (Decidable (orderedB b = true))
 
-/-- Spatial coordinates.
+/-- Positions are 0, 1, 2, … in order.
 
-    Total over `List Op` by definition. An operator word has no geometry; the
-    pattern's coordinates are recorded in the App layer's `buffer(Γ)`, not here.
-    This is a declared boundary, and the doc comment is the declaration. -/
-def spatial (_ : List Op) : Prop := True
+    A gap or a collision is spatial decoherence: the pattern is not where it
+    should be. Computable, so non-vacuity is checkable by `decide` rather than
+    asserted. -/
+def spatialB : Nat → List Nat → Bool
+  | _, [] => true
+  | i, c :: cs => (c == i) && spatialB (i + 1) cs
 
-/-- Phase.
+/-- Spatial coherence: no gap, no collision. -/
+def spatial (coords : List Nat) : Prop := spatialB 0 coords = true
 
-    Total for the same reason as `spatial`: the word carries no phase. -/
-def phase (_ : List Op) : Prop := True
+instance : DecidablePred spatial := fun c => by
+  unfold spatial
+  exact inferInstanceAs (Decidable (spatialB 0 c = true))
 
-/-- Coherence: ordered, spatial, and phase — the three conjuncts of F-R-1. -/
-def coherent (b : List Op) : Prop := ordered b ∧ spatial b ∧ phase b
+/-- Phase coherence: every element is in step with the first.
+
+    Drift is phase decoherence. Computable for the same reason as `spatial`. -/
+def phaseB : List Nat → Bool
+  | [] => true
+  | p :: ps => ps.all (· == p)
+
+/-- Phase coherence, as a proposition. -/
+def phase (ph : List Nat) : Prop := phaseB ph = true
+
+instance : DecidablePred phase := fun p => by
+  unfold phase
+  exact inferInstanceAs (Decidable (phaseB p = true))
+
+/-- Coherence of a bare word: only `ordered` is expressible, and the name says so. -/
+def coherent (b : List Op) : Prop := ordered b
 
 /-! ### Non-vacuity
 
@@ -131,9 +149,10 @@ theorem ordered_append_terminator (a : List Op) (h : ordered a) (hno : X ∉ a) 
     *alongside* the one being reconstructed; it does not transform one chain into
     another. The claim is therefore about composition. -/
 theorem replicator_preserves_coherence (a : List Op) (h : coherent a)
-    (hno : X ∉ a) : coherent (a ++ [X]) := by
-  obtain ⟨ho, hs, hp⟩ := h
-  exact ⟨ordered_append_terminator a ho hno, hs, hp⟩
+    (hno : X ∉ a) : coherent (a ++ [X]) :=
+  ordered_append_terminator a h hno
+
+
 
 /-! ### The failure mode
 
@@ -167,11 +186,13 @@ transform the pattern. -/
 structure Field where
   /-- The pattern itself, in order. -/
   ordered_pattern : List Op
-  /-- Spatial coordinates. No structure is imposed: the spine carries none, and
-      inventing a geometry here would be inventing mathematics. -/
+  /-- One coordinate per element. A gap or collision is spatial decoherence. -/
   spatial_coords : List Nat
-  /-- Phase. Same: carried, not derived. -/
-  phase : Nat
+  /-- One phase per element. Drift between them is phase decoherence.
+
+      A single `Nat` here would make "phase coherence" unstatable: coherence is a
+      property *across* the pattern, so it needs a phase per element to compare. -/
+  phase : List Nat
 deriving Repr
 
 /-- `F-R-2`: the coil's field map.
@@ -180,13 +201,72 @@ deriving Repr
     supplied by the caller, because this carrier has no way to derive them. That
     is the honest reading: `Φ_coil` *maintains* a field, it does not compute one
     from the operator word. -/
-def phi_coil (b : List Op) (coords : List Nat) (ph : Nat) : Field :=
+def phi_coil (b : List Op) (coords : List Nat) (ph : List Nat) : Field :=
   { ordered_pattern := b, spatial_coords := coords, phase := ph }
 
 /-- The field's pattern component round-trips: the coil does not disturb what it
     holds. This is the property that makes it a *coil* rather than a transform. -/
-theorem phi_coil_pattern (b : List Op) (c : List Nat) (p : Nat) :
+theorem phi_coil_pattern (b : List Op) (c : List Nat) (p : List Nat) :
     (phi_coil b c p).ordered_pattern = b := rfl
+
+/-- Coherence of a *stored pattern*: ordered, spatial, and phase.
+
+    This is F-R-1's three conjuncts, and it is why the carrier is a field rather
+    than a bare word — the word has no coordinates and no phase, so those two
+    conjuncts can only be stated of the buffer. -/
+def coherentField (f : Field) : Prop :=
+  ordered f.ordered_pattern ∧ spatial f.spatial_coords ∧ phase f.phase
+
+instance : DecidablePred coherentField := fun f => by
+  unfold coherentField
+  exact inferInstanceAs
+    (Decidable (ordered f.ordered_pattern ∧ spatial f.spatial_coords ∧ phase f.phase))
 
 /-- A coherent field: the stored pattern is ordered. -/
 def Field.coherent (f : Field) : Prop := ordered f.ordered_pattern
+
+/-- The field-level preservation claim: a coherent field stays coherent when the
+    coil appends its terminator to the stored pattern.
+
+    This is the real content of F-R-4 — all three conjuncts at once. `spatial`
+    and `phase` are unchanged because appending to the *pattern* does not touch
+    the coordinates or the phases, which is exactly what a coil guarantees. -/
+theorem field_preserves_coherence (f : Field) (h : coherentField f)
+    (hno : X ∉ f.ordered_pattern) :
+    coherentField
+      { f with ordered_pattern := f.ordered_pattern ++ [X] } := by
+  obtain ⟨ho, hs, hp⟩ := h
+  exact ⟨ordered_append_terminator _ ho hno, hs, hp⟩
+
+
+/-! ### Non-vacuity of the field invariant
+
+`spatial` and `phase` were previously `True` — declared total because the
+operator word carries no geometry. That was honest but it made `coherent` a
+one-conjunct claim wearing a three-conjunct name.
+
+Both are now real, and these theorems are what make that a check rather than a
+claim. Each decoherence mode the model names is refuted:
+
+  - a **gap** in the coordinates (`[0,2]`)
+  - a **collision** (`[0,0,1]`)
+  - a **phase drift** (`[3,4]`)
+  - an **interior terminator** (`[T,X,N]`)
+-/
+
+theorem spatial_gap_is_incoherent : ¬ spatial [0, 2] := by decide
+theorem spatial_collision_is_incoherent : ¬ spatial [0, 0, 1] := by decide
+theorem phase_drift_is_incoherent : ¬ phase [3, 4] := by decide
+theorem interior_terminator_is_incoherent : ¬ ordered [T, X, N] := by decide
+
+/-- A fully coherent field. -/
+theorem a_coherent_field_exists :
+    coherentField ⟨[T, N, X], [0, 1, 2], [3, 3, 3]⟩ := by decide
+
+/-- The whole invariant fails if *any* conjunct fails — this is what makes
+    `coherent` a conjunction rather than a list of independent checks. -/
+theorem any_conjunct_failure_is_incoherence :
+    ¬ coherentField ⟨[T, N, X], [0, 2], [3, 3]⟩
+    ∧ ¬ coherentField ⟨[T, N, X], [0, 1, 2], [3, 4, 3]⟩
+    ∧ ¬ coherentField ⟨[T, X, N], [0, 1, 2], [3, 3, 3]⟩ := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide

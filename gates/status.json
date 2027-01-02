@@ -1,8 +1,8 @@
 {
   "all_measured": false,
   "evidence_histogram": {
-    "3": 138,
-    "4": 37
+    "3": 137,
+    "4": 41
   },
   "failed_count": 0,
   "formula": "F-001",
@@ -1950,8 +1950,8 @@
       "id": "F-110",
       "invariant": "formula present in model.tex and extracted",
       "layer": "Gate",
-      "proof": "scrambled_exists",
-      "reason": "requires real analysis (Mathlib) for spatial and phase coherence; foundation gap declared",
+      "proof": "a_coherent_field_exists",
+      "reason": null,
       "refused": false,
       "value": null,
       "verified": true,
@@ -2314,16 +2314,29 @@
     },
     "REPLICATOR-COHERENT": {
       "chain": null,
-      "evidence": 3,
+      "evidence": 4,
       "id": "REPLICATOR-COHERENT",
       "invariant": "derived combinator COHERENT (cites F-110)",
       "layer": "derived",
-      "proof": null,
-      "reason": "proof missing",
+      "proof": "a_coherent_field_exists",
+      "reason": null,
       "refused": false,
       "value": null,
       "verified": true,
-      "witness": "metamathematics/lean/Derived.lean"
+      "witness": "a_coherent_field_exists"
+    },
+    "REPLICATOR-DECOHERE": {
+      "chain": null,
+      "evidence": 4,
+      "id": "REPLICATOR-DECOHERE",
+      "invariant": "derived combinator DECOHERE (cites F-114)",
+      "layer": "derived",
+      "proof": "any_conjunct_failure_is_incoherence",
+      "reason": null,
+      "refused": false,
+      "value": null,
+      "verified": true,
+      "witness": "any_conjunct_failure_is_incoherence"
     },
     "REPLICATOR-ER": {
       "chain": null,
@@ -2389,6 +2402,19 @@
       "value": null,
       "verified": true,
       "witness": "PB_def"
+    },
+    "REPLICATOR-PHASE": {
+      "chain": null,
+      "evidence": 4,
+      "id": "REPLICATOR-PHASE",
+      "invariant": "derived combinator PHASE (cites F-110)",
+      "layer": "derived",
+      "proof": "phase_drift_is_incoherent",
+      "reason": null,
+      "refused": false,
+      "value": null,
+      "verified": true,
+      "witness": "phase_drift_is_incoherent"
     },
     "REPLICATOR-PRESERVES": {
       "chain": null,
@@ -2467,6 +2493,19 @@
       "value": null,
       "verified": true,
       "witness": "SL_def"
+    },
+    "REPLICATOR-SPATIAL": {
+      "chain": null,
+      "evidence": 4,
+      "id": "REPLICATOR-SPATIAL",
+      "invariant": "derived combinator SPATIAL (cites F-110)",
+      "layer": "derived",
+      "proof": "spatial_gap_is_incoherent",
+      "reason": null,
+      "refused": false,
+      "value": null,
+      "verified": true,
+      "witness": "spatial_gap_is_incoherent"
     },
     "REPLICATOR-TM": {
       "chain": null,

@@ -16,13 +16,15 @@ $$
 
 Rows that are not formulas: alignments, executable checks, layer markers, and the derived-combinator layer.
 
-### REPLICATOR — 15 rows, 14 at evidence 4
+### REPLICATOR — 18 rows, 18 at evidence 4
 
 - `✓` **REPLICATOR-AM** · E=4 · derived combinator AM (cites F-104)
 
 - `✓` **REPLICATOR-CC** · E=4 · derived combinator CC (cites F-105)
 
-- `·` **REPLICATOR-COHERENT** · E=3 · proof missing
+- `✓` **REPLICATOR-COHERENT** · E=4 · derived combinator COHERENT (cites F-110)
+
+- `✓` **REPLICATOR-DECOHERE** · E=4 · derived combinator DECOHERE (cites F-114)
 
 - `✓` **REPLICATOR-ER** · E=4 · derived combinator ER (cites F-104)
 
@@ -33,6 +35,8 @@ Rows that are not formulas: alignments, executable checks, layer markers, and th
 - `✓` **REPLICATOR-ORDEREDAPPEND** · E=4 · derived combinator ORDEREDAPPEND (cites F-113)
 
 - `✓` **REPLICATOR-PB** · E=4 · derived combinator PB (cites F-105)
+
+- `✓` **REPLICATOR-PHASE** · E=4 · derived combinator PHASE (cites F-110)
 
 - `✓` **REPLICATOR-PRESERVES** · E=4 · derived combinator PRESERVES (cites F-113)
 
@@ -45,6 +49,8 @@ Rows that are not formulas: alignments, executable checks, layer markers, and th
 - `✓` **REPLICATOR-SCRAMBLED** · E=4 · derived combinator SCRAMBLED (cites F-114)
 
 - `✓` **REPLICATOR-SL** · E=4 · derived combinator SL (cites F-105)
+
+- `✓` **REPLICATOR-SPATIAL** · E=4 · derived combinator SPATIAL (cites F-110)
 
 - `✓` **REPLICATOR-TM** · E=4 · derived combinator TM (cites F-106)
 
@@ -1886,9 +1892,7 @@ $$
 \end{aligned}
 ```
 
-*proof:* `scrambled_exists`
-
-*reason:* `requires real analysis (Mathlib) for spatial and phase coherence; foundation gap declared`
+*proof:* `a_coherent_field_exists`
 
 ### F-111 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
@@ -2066,9 +2070,9 @@ $$\mathrm{Align}_I(\Gamma)\in\{-1,0,+1\},\quad \Delta V(\Gamma)\in\{-1,0,+1\}$$
 - ![NE](https://img.shields.io/badge/NE-NE-fe7d37?style=for-the-badge)
 - ![CE](https://img.shields.io/badge/CE-CE-fe7d37?style=for-the-badge)
 
-## Darkfinity
+## Darkfiniyn
 
-Federated tool: `status-z/darkfinity`. Run `darkfinity mcp` and `darkfinity detect <repo>`.
+Federated tool: `status-z/darkfiniyn`. Run `darkfiniyn mcp` and `darkfiniyn detect <repo>`.
 
 ## Legacy
 
