@@ -10,7 +10,7 @@ $$
 
 ![Syn](https://img.shields.io/badge/Syn-Syn-007ec6?style=for-the-badge) ![Sem](https://img.shields.io/badge/Sem-Sem-8b5cf6?style=for-the-badge) ![Met](https://img.shields.io/badge/Met-Met-d4a017?style=for-the-badge) ![App](https://img.shields.io/badge/App-App-2da44e?style=for-the-badge) ![Align](https://img.shields.io/badge/Align-Align-fe7d37?style=for-the-badge) ![Gate](https://img.shields.io/badge/Gate-Gate-cf222e?style=for-the-badge)
 
-**23/120** formulas carry a Lean proof (evidence 4). The remaining **97** are structural claims: present, extracted, and named `proof missing`.
+**36/120** formulas carry a Lean proof (evidence 4). The remaining **84** are structural claims: present, extracted, and named `proof missing`.
 
 ## Named rows
 
@@ -854,7 +854,7 @@ D_t = \mathcal{V}_t(\tau_2) - \mathcal{V}_t^{\mathrm{local}}
 
 *reason:* `proof missing`
 
-### F-046 · App ![layer](https://img.shields.io/badge/layer-App-2da44e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-046 · App ![layer](https://img.shields.io/badge/layer-App-2da44e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
@@ -868,7 +868,7 @@ N_{\max} = \exp\!\left(\frac{\tau_2}{\Lambda_0}\right)
 \end{aligned}
 ```
 
-*reason:* `proof missing`
+*proof:* `zero_within_bound`
 
 ### F-047 · App ![layer](https://img.shields.io/badge/layer-App-2da44e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
 
@@ -902,7 +902,7 @@ L(a) \le \tau_2
 
 *reason:* `proof missing`
 
-### F-049 · App ![layer](https://img.shields.io/badge/layer-App-2da44e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-049 · App ![layer](https://img.shields.io/badge/layer-App-2da44e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
@@ -916,9 +916,9 @@ $$
 \end{aligned}
 ```
 
-*reason:* `proof missing`
+*proof:* `loss_is_decided`
 
-### F-050 · App ![layer](https://img.shields.io/badge/layer-App-2da44e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-050 · App ![layer](https://img.shields.io/badge/layer-App-2da44e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
@@ -932,7 +932,7 @@ $$
 \end{aligned}
 ```
 
-*reason:* `proof missing`
+*proof:* `retry_is_zero`
 
 ### F-051 · App ![layer](https://img.shields.io/badge/layer-App-2da44e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
 
@@ -950,7 +950,7 @@ $$
 
 *reason:* `proof missing`
 
-### F-052 · App ![layer](https://img.shields.io/badge/layer-App-2da44e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-052 · App ![layer](https://img.shields.io/badge/layer-App-2da44e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
@@ -964,9 +964,9 @@ F(a) = \bigl(1-E_{\mathrm{log}}(a)\bigr) + \lambda\left[1-\frac{L(a)}{\tau_2}\ri
 \end{aligned}
 ```
 
-*reason:* `proof missing`
+*proof:* `fitness_at_cutoff`
 
-### F-053 · App ![layer](https://img.shields.io/badge/layer-App-2da44e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-053 · App ![layer](https://img.shields.io/badge/layer-App-2da44e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
@@ -980,7 +980,7 @@ a^{\star} = \arg\max_{a\in\mathcal{A}} F(a), \quad \text{s.t.}\quad \mathrm{size
 \end{aligned}
 ```
 
-*reason:* `proof missing`
+*proof:* `argmax_dominates`
 
 ### F-054 · App ![layer](https://img.shields.io/badge/layer-App-2da44e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
 
@@ -1302,7 +1302,7 @@ $$
 
 *reason:* `proof missing`
 
-### F-074 · Align ![layer](https://img.shields.io/badge/layer-Align-fe7d37?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-074 · Align ![layer](https://img.shields.io/badge/layer-Align-fe7d37?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
@@ -1316,7 +1316,7 @@ $$
 \end{aligned}
 ```
 
-*reason:* `proof missing`
+*proof:* `Align.compose`
 
 ### F-075 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
 
@@ -1382,7 +1382,7 @@ $$
 
 *reason:* `proof missing`
 
-### F-079 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-079 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
@@ -1396,7 +1396,7 @@ $$
 \end{aligned}
 ```
 
-*reason:* `proof missing`
+*proof:* `Discovery.second_round_adds_nothing`
 
 ### F-080 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
 
@@ -1446,7 +1446,7 @@ r = \bigl(\mathrm{id},\; \mathrm{layer},\; \mathrm{chain},\; \mathrm{invariant},
 
 *reason:* `proof missing`
 
-### F-083 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-083 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
@@ -1460,7 +1460,7 @@ $$
 \end{aligned}
 ```
 
-*reason:* `proof missing`
+*proof:* `Admission.adm_monotone`
 
 ### F-084 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
 
@@ -1622,7 +1622,7 @@ $$
 
 *reason:* `proof missing`
 
-### F-094 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-094 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
@@ -1636,9 +1636,9 @@ $$
 \end{aligned}
 ```
 
-*reason:* `proof missing`
+*proof:* `dead_iff_both_zero`
 
-### F-095 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-095 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
@@ -1652,7 +1652,7 @@ $$
 \end{aligned}
 ```
 
-*reason:* `proof missing`
+*proof:* `alive_iff_not_dead`
 
 ### F-096 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
 
@@ -1686,7 +1686,7 @@ $$
 
 *reason:* `proof missing`
 
-### F-098 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-098 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
@@ -1700,9 +1700,9 @@ $$
 \end{aligned}
 ```
 
-*reason:* `proof missing`
+*proof:* `failmodes_nodup`
 
-### F-099 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-099 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
@@ -1716,9 +1716,9 @@ $$
 \end{aligned}
 ```
 
-*reason:* `proof missing`
+*proof:* `adopt_of_all_accounted`
 
-### F-100 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-100 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
@@ -1732,7 +1732,7 @@ $$
 \end{aligned}
 ```
 
-*reason:* `proof missing`
+*proof:* `adopt_one_preserves`
 
 ### F-101 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
