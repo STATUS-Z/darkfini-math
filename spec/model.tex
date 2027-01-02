@@ -426,4 +426,98 @@ H = \{(n_k,v_k,e_k)\}_{k=1}^{m}
 \mathrm{adopt\_one}(S,c) = \text{add row }r=(c,v,e)\text{ to }H
 \end{aligned}
 
+% --- REPLICATOR: the derived-combinator layer -----------------------------
+%
+% The ten sub-functions are not among the seven operators. They are *names* for
+% elements that already exist in the free monoid over Σ, each witnessed by a
+% Lean `def` closed by `rfl` (metamathematics/lean/Derived.lean). Nothing here
+% adds a generator or a grammar production; the grammar is unchanged.
+%
+% These blocks sit at the end of the file on purpose. Formula ids are assigned by
+% source position, so inserting derived material into the Syn section would
+% renumber every existing formula after it — and every PROOFS entry, gate row,
+% and README badge with it. Appending keeps F-001..F-100 stable and gives the new
+% rows F-101 onward.
+
+% F-D-1 — the derived name set
+\begin{aligned}
+D = \{\mathrm{RG},\mathrm{ER},\mathrm{PB},\mathrm{SL},\mathrm{II},\mathrm{CC},\mathrm{AM},\mathrm{TM},\mathrm{OE},\mathrm{RH}\}
+\end{aligned}
+% F-D-2 — the expansion map
+\begin{aligned}
+\mathrm{exp} : D \to \Sigma^{*}
+\end{aligned}
+% F-D-3 — definitional equality, one per name, closed by rfl
+\begin{aligned}
+\forall d \in D :\quad \mathrm{def}(d) =_{\mathrm{def}} \mathrm{exp}(d)
+\end{aligned}
+% F-D-4 — the four one-operator names
+\begin{aligned}
+\mathrm{RG} := \mathsf{T} \qquad \mathrm{ER} := \mathsf{O} \qquad \mathrm{AM} := \mathsf{E} \qquad \mathrm{RH} := \mathsf{X}
+\end{aligned}
+% F-D-5 — four of the two-operator names
+\begin{aligned}
+\mathrm{PB} := \mathsf{N}\circ\mathsf{N} \quad \mathrm{SL} := \mathsf{N}\circ\mathsf{I} \quad \mathrm{II} := \mathsf{O}\circ\mathsf{O} \quad \mathrm{CC} := \mathsf{T}\circ\mathsf{T}
+\end{aligned}
+% F-D-6 — the remaining two-operator names
+\begin{aligned}
+\mathrm{TM} := \mathsf{O}\circ\mathsf{I} \qquad \mathrm{OE} := \mathsf{I}\circ\mathsf{N}
+\end{aligned}
+% F-D-7 — REPLICATOR as a composite of the derived names
+\begin{aligned}
+\mathsf{R} := \mathrm{RG}\circ\mathrm{ER}\circ\mathrm{PB}\circ\mathrm{SL}\circ\mathrm{II}\circ\mathrm{CC}\circ\mathrm{AM}\circ\mathrm{TM}\circ\mathrm{OE}\circ\mathrm{RH}
+\end{aligned}
+% F-D-8 — its expansion into the seven operators
+\begin{aligned}
+\mathsf{R} \equiv \mathsf{T}\circ\mathsf{O}\circ\mathsf{N}\circ\mathsf{N}\circ\mathsf{N}\circ\mathsf{I}\circ\mathsf{O}\circ\mathsf{O}\circ\mathsf{T}\circ\mathsf{T}\circ\mathsf{E}\circ\mathsf{O}\circ\mathsf{I}\circ\mathsf{I}\circ\mathsf{N}\circ\mathsf{X}
+\end{aligned}
+% F-D-9 — the names are distinct
+\begin{aligned}
+\forall d_1 \ne d_2 \in D :\quad \mathrm{exp}(d_1) \ne \mathrm{exp}(d_2)
+\end{aligned}
+% F-R-1 — the coherence invariant
+\begin{aligned}
+\mathrm{coherent}(\Gamma) \iff \mathrm{ordered}(\Gamma) \land \mathrm{spatial}(\Gamma) \land \mathrm{phase}(\Gamma)
+\end{aligned}
+% F-R-2 — the alignment field
+\begin{aligned}
+\Phi_{\mathrm{coil}} : \mathsf{Chain} \to \mathsf{Field}
+\end{aligned}
+% F-R-3 — the reconstruction gate
+\begin{aligned}
+\mathrm{RG}(\Gamma)=1 \iff \mathrm{coherent}(\Gamma)
+\end{aligned}
+% F-R-4 — coherence preservation
+\begin{aligned}
+\mathrm{coherent}(\Gamma) \iff \mathrm{coherent}(\mathsf{R}(\Gamma))
+\end{aligned}
+% F-R-5 — the failure mode
+\begin{aligned}
+\neg\mathrm{coherent}(\Gamma) \implies \mathrm{scrambled}(\Gamma) \lor \mathrm{merged}(\Gamma) \lor \mathrm{failed\_reconstruction}(\Gamma)
+\end{aligned}
+% F-R-6 — the pattern buffer
+\begin{aligned}
+\mathrm{buffer}(\Gamma) = (\mathrm{ordered\_pattern},\ \mathrm{spatial\_coords},\ \mathrm{phase})
+\end{aligned}
+% F-R-7 — sub-function names, first half
+\begin{aligned}
+\mathrm{RG} : \text{Reconstruction gate} \qquad \mathrm{ER} : \text{Error reporter}
+\end{aligned}
+% F-R-8 — sub-function names, second half
+\begin{aligned}
+\mathrm{PB} : \text{Pattern buffer} \qquad \mathrm{SL} : \text{Sequence lock}
+\end{aligned}
+% F-R-9 — sub-function names, third pair
+\begin{aligned}
+\mathrm{II} : \text{Interleave isolator} \qquad \mathrm{CC} : \text{Cross-checker}
+\end{aligned}
+% F-R-10 — sub-function names, fourth pair
+\begin{aligned}
+\mathrm{AM} : \text{Alignment maintainer} \qquad \mathrm{TM} : \text{Tracking monitor}
+\end{aligned}
+% F-R-11 — sub-function names, last pair
+\begin{aligned}
+\mathrm{OE} : \text{Order enforcer} \qquad \mathrm{RH} : \text{Recovery handler}
+\end{aligned}
+
 \end{document}

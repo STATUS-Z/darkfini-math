@@ -13,7 +13,11 @@ cells:
   LG: {chain: [T, I], law: +1, good: +1}
   NG: {chain: [T],    law:  0, good: +1}
   CG: {chain: [E, T], law: -1, good: +1}
-  LN: {chain: [N, E], law: +1, good:  0}
+  # REPLICATOR: the derived-combinator chain. The cell's `chain` is validated
+  # against spec/operators.yaml, so it must be the expansion into the seven
+  # operators rather than the name `R` — the name is not a generator. This word
+  # is `Derived.R` unfolded: RG ER PB SL II CC AM TM OE RH.
+  LN: {chain: [T, O, N, N, N, I, O, O, T, T, E, O, I, I, N, X], law: +1, good:  0}
   TN: {chain: [],     law:  0, good:  0}
   CN: {chain: [N],    law: -1, good:  0}
   LE: {chain: [C, O], law: +1, good: -1}

@@ -40,7 +40,7 @@ chains drawn from the seven operators.
 | `LG` | `[T, I]` | +1 | +1 |
 | `NG` | `[T]` | 0 | +1 |
 | `CG` | `[E, T]` | -1 | +1 |
-| `LN` | `[N, E]` | +1 | 0 |
+| `LN` | `[T, O, N, N, N, I, O, O, T, T, E, O, I, I, N, X]` | +1 | 0 |
 | `TN` | `[]` | 0 | 0 |
 | `CN` | `[N]` | -1 | 0 |
 | `LE` | `[C, O]` | +1 | -1 |

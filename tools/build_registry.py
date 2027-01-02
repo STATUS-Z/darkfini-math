@@ -12,6 +12,7 @@ The file is generated, never hand-edited. Run:
     python3 tools/build_registry.py
 """
 
+import ast
 import re
 import sys
 from pathlib import Path
@@ -67,6 +68,44 @@ def extract_blocks(text):
     return hits
 
 
+def load_proofs() -> dict:
+    """The formula -> Lean-declaration map, read from `verify/gate.py`.
+
+    `PROOFS` is the single source of truth for which formula carries which
+    declaration, and it lives in the gate because that is where it is enforced.
+    The registry is generated, so it must emit the same field or regeneration
+    silently deletes it — which is exactly what happened: ten hand-added `proof:`
+    lines were stripped on every `make readme`, and CI has been red on `main`
+    since 2026-12-29 because `git diff --exit-code spec/registry.yaml` caught it.
+
+    Importing `verify/gate.py` would pull in its module-level work, so the map is
+    read from source instead. That keeps the generator dependency-free while still
+    deriving the field from one authority.
+    """
+    gate = ROOT / "verify" / "gate.py"
+    if not gate.exists():
+        return {}
+    text = gate.read_text()
+    start = text.find("PROOFS = {")
+    if start == -1:
+        return {}
+    depth = 0
+    end = start
+    for i in range(start + len("PROOFS = "), len(text)):
+        if text[i] == "{":
+            depth += 1
+        elif text[i] == "}":
+            depth -= 1
+            if depth == 0:
+                end = i + 1
+                break
+    literal = text[start + len("PROOFS = "):end]
+    try:
+        return ast.literal_eval(literal)
+    except (ValueError, SyntaxError):
+        return {}
+
+
 def main() -> int:
     if not MODEL.exists():
         print(f"missing {MODEL}", file=sys.stderr)
@@ -83,17 +122,21 @@ def main() -> int:
         print("no aligned or boxed blocks found", file=sys.stderr)
         return 1
 
+    proofs = load_proofs()
     formulas = []
     for idx, (pos, latex) in enumerate(blocks, 1):
         fid = f"F-{idx:03d}"
-        formulas.append(
-            {
-                "id": fid,
-                "gate": fid,
-                "layer": layer_at(pos, markers),
-                "latex": latex,
-            }
-        )
+        entry = {
+            "id": fid,
+            "gate": fid,
+            "layer": layer_at(pos, markers),
+            "latex": latex,
+        }
+        # Emit the proof when one is claimed, so regeneration preserves it rather
+        # than deleting a hand-added line.
+        if fid in proofs:
+            entry["proof"] = proofs[fid]
+        formulas.append(entry)
 
     data = {"version": 2, "palette": PALETTE, "formulas": formulas}
     OUT.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True))
