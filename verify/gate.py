@@ -62,10 +62,10 @@ REPLICATOR_ROWS = (
     ("TM",  "F-106", "TM_def"),
     ("OE",  "F-106", "OE_def"),
     ("RH",  "F-104", "RH_def"),
-    ("coherent",      "F-110", None),
-    ("preserves",     "F-113", "replicator_preserves_coherence"),
-    ("scrambled",     "F-114", "scrambled_exists"),
-    ("ordered_append", "F-113", "ordered_append_terminator"),
+    ("COHERENT",      "F-110", None),
+    ("PRESERVES",     "F-113", "replicator_preserves_coherence"),
+    ("SCRAMBLED",     "F-114", "scrambled_exists"),
+    ("ORDEREDAPPEND", "F-113", "ordered_append_terminator"),
 )
 
 # Formula id -> the Lean declaration that proves it.

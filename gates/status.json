@@ -2312,6 +2312,19 @@
       "verified": true,
       "witness": "CC_def"
     },
+    "REPLICATOR-COHERENT": {
+      "chain": null,
+      "evidence": 3,
+      "id": "REPLICATOR-COHERENT",
+      "invariant": "derived combinator COHERENT (cites F-110)",
+      "layer": "derived",
+      "proof": null,
+      "reason": "proof missing",
+      "refused": false,
+      "value": null,
+      "verified": true,
+      "witness": "metamathematics/lean/Derived.lean"
+    },
     "REPLICATOR-ER": {
       "chain": null,
       "evidence": 4,
@@ -2351,6 +2364,19 @@
       "verified": true,
       "witness": "OE_def"
     },
+    "REPLICATOR-ORDEREDAPPEND": {
+      "chain": null,
+      "evidence": 4,
+      "id": "REPLICATOR-ORDEREDAPPEND",
+      "invariant": "derived combinator ORDEREDAPPEND (cites F-113)",
+      "layer": "derived",
+      "proof": "ordered_append_terminator",
+      "reason": null,
+      "refused": false,
+      "value": null,
+      "verified": true,
+      "witness": "ordered_append_terminator"
+    },
     "REPLICATOR-PB": {
       "chain": null,
       "evidence": 4,
@@ -2363,6 +2389,19 @@
       "value": null,
       "verified": true,
       "witness": "PB_def"
+    },
+    "REPLICATOR-PRESERVES": {
+      "chain": null,
+      "evidence": 4,
+      "id": "REPLICATOR-PRESERVES",
+      "invariant": "derived combinator PRESERVES (cites F-113)",
+      "layer": "derived",
+      "proof": "replicator_preserves_coherence",
+      "reason": null,
+      "refused": false,
+      "value": null,
+      "verified": true,
+      "witness": "replicator_preserves_coherence"
     },
     "REPLICATOR-R": {
       "chain": null,
@@ -2403,6 +2442,19 @@
       "verified": true,
       "witness": "RH_def"
     },
+    "REPLICATOR-SCRAMBLED": {
+      "chain": null,
+      "evidence": 4,
+      "id": "REPLICATOR-SCRAMBLED",
+      "invariant": "derived combinator SCRAMBLED (cites F-114)",
+      "layer": "derived",
+      "proof": "scrambled_exists",
+      "reason": null,
+      "refused": false,
+      "value": null,
+      "verified": true,
+      "witness": "scrambled_exists"
+    },
     "REPLICATOR-SL": {
       "chain": null,
       "evidence": 4,
@@ -2428,58 +2480,6 @@
       "value": null,
       "verified": true,
       "witness": "TM_def"
-    },
-    "REPLICATOR-coherent": {
-      "chain": null,
-      "evidence": 3,
-      "id": "REPLICATOR-coherent",
-      "invariant": "derived combinator coherent (cites F-110)",
-      "layer": "derived",
-      "proof": null,
-      "reason": "proof missing",
-      "refused": false,
-      "value": null,
-      "verified": true,
-      "witness": "metamathematics/lean/Derived.lean"
-    },
-    "REPLICATOR-ordered_append": {
-      "chain": null,
-      "evidence": 4,
-      "id": "REPLICATOR-ordered_append",
-      "invariant": "derived combinator ordered_append (cites F-113)",
-      "layer": "derived",
-      "proof": "ordered_append_terminator",
-      "reason": null,
-      "refused": false,
-      "value": null,
-      "verified": true,
-      "witness": "ordered_append_terminator"
-    },
-    "REPLICATOR-preserves": {
-      "chain": null,
-      "evidence": 4,
-      "id": "REPLICATOR-preserves",
-      "invariant": "derived combinator preserves (cites F-113)",
-      "layer": "derived",
-      "proof": "replicator_preserves_coherence",
-      "reason": null,
-      "refused": false,
-      "value": null,
-      "verified": true,
-      "witness": "replicator_preserves_coherence"
-    },
-    "REPLICATOR-scrambled": {
-      "chain": null,
-      "evidence": 4,
-      "id": "REPLICATOR-scrambled",
-      "invariant": "derived combinator scrambled (cites F-114)",
-      "layer": "derived",
-      "proof": "scrambled_exists",
-      "reason": null,
-      "refused": false,
-      "value": null,
-      "verified": true,
-      "witness": "scrambled_exists"
     }
   },
   "schema": 2
