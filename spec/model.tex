@@ -488,8 +488,14 @@ D = \{\mathrm{RG},\mathrm{ER},\mathrm{PB},\mathrm{SL},\mathrm{II},\mathrm{CC},\m
 \mathrm{RG}(\Gamma)=1 \iff \mathrm{coherent}(\Gamma)
 \end{aligned}
 % F-R-4 — coherence preservation
+%
+% Stated as composition, not application. `R` is an element of Sigma* (a chain),
+% not an endofunction, so `R(Gamma)` does not typecheck. A coil holds a pattern
+% alongside the one being reconstructed; it does not transform one chain into
+% another. The hypothesis `X not in Gamma` is load-bearing: [X] ++ [X] = [X,X] is
+% a double terminator, and rejecting it is what the predicate is for.
 \begin{aligned}
-\mathrm{coherent}(\Gamma) \iff \mathrm{coherent}(\mathsf{R}(\Gamma))
+\mathsf{X} \notin \Gamma \;\land\; \mathrm{coherent}(\Gamma) \;\Longrightarrow\; \mathrm{coherent}(\Gamma \circ \mathsf{R})
 \end{aligned}
 % F-R-5 — the failure mode
 \begin{aligned}

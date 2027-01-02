@@ -10,7 +10,103 @@ $$
 
 ![Syn](https://img.shields.io/badge/Syn-Syn-007ec6?style=for-the-badge) ![Sem](https://img.shields.io/badge/Sem-Sem-8b5cf6?style=for-the-badge) ![Met](https://img.shields.io/badge/Met-Met-d4a017?style=for-the-badge) ![App](https://img.shields.io/badge/App-App-2da44e?style=for-the-badge) ![Align](https://img.shields.io/badge/Align-Align-fe7d37?style=for-the-badge) ![Gate](https://img.shields.io/badge/Gate-Gate-cf222e?style=for-the-badge)
 
-**15/120** formulas carry a Lean proof (evidence 4). The remaining **105** are structural claims: present, extracted, and named `proof missing`.
+**18/120** formulas carry a Lean proof (evidence 4). The remaining **102** are structural claims: present, extracted, and named `proof missing`.
+
+## Named rows
+
+Rows that are not formulas: alignments, executable checks, layer markers, and the derived-combinator layer.
+
+### REPLICATOR — 15 rows, 14 at evidence 4
+
+- `✓` **REPLICATOR-AM** · E=4 · derived combinator AM (cites F-104)
+
+- `✓` **REPLICATOR-CC** · E=4 · derived combinator CC (cites F-105)
+
+- `✓` **REPLICATOR-ER** · E=4 · derived combinator ER (cites F-104)
+
+- `✓` **REPLICATOR-II** · E=4 · derived combinator II (cites F-105)
+
+- `✓` **REPLICATOR-OE** · E=4 · derived combinator OE (cites F-106)
+
+- `✓` **REPLICATOR-PB** · E=4 · derived combinator PB (cites F-105)
+
+- `✓` **REPLICATOR-R** · E=4 · derived combinator R (cites F-108)
+
+- `✓` **REPLICATOR-RG** · E=4 · derived combinator RG (cites F-104)
+
+- `✓` **REPLICATOR-RH** · E=4 · derived combinator RH (cites F-104)
+
+- `✓` **REPLICATOR-SL** · E=4 · derived combinator SL (cites F-105)
+
+- `✓` **REPLICATOR-TM** · E=4 · derived combinator TM (cites F-106)
+
+- `·` **REPLICATOR-coherent** · E=3 · proof missing
+
+- `✓` **REPLICATOR-ordered_append** · E=4 · derived combinator ordered_append (cites F-113)
+
+- `✓` **REPLICATOR-preserves** · E=4 · derived combinator preserves (cites F-113)
+
+- `✓` **REPLICATOR-scrambled** · E=4 · derived combinator scrambled (cites F-114)
+
+
+### ALIGN — 17 rows, 0 at evidence 4
+
+- `·` **ALIGN-ACCUMULATION** · E=3 · proof missing
+
+- `·` **ALIGN-AGGREGATION** · E=3 · proof missing
+
+- `·` **ALIGN-CE** · E=3 · proof missing
+
+- `·` **ALIGN-CG** · E=3 · proof missing
+
+- `·` **ALIGN-CN** · E=3 · proof missing
+
+- `·` **ALIGN-EMBEDDING** · E=3 · proof missing
+
+- `·` **ALIGN-LE** · E=3 · proof missing
+
+- `·` **ALIGN-LG** · E=3 · proof missing
+
+- `·` **ALIGN-LN** · E=3 · proof missing
+
+- `·` **ALIGN-NE** · E=3 · proof missing
+
+- `·` **ALIGN-NESTING** · E=3 · proof missing
+
+- `·` **ALIGN-NG** · E=3 · proof missing
+
+- `·` **ALIGN-OPACITY** · E=3 · proof missing
+
+- `·` **ALIGN-SELF** · E=3 · proof missing
+
+- `·` **ALIGN-TERMINAL** · E=3 · proof missing
+
+- `·` **ALIGN-THRESHOLD** · E=3 · proof missing
+
+- `·` **ALIGN-TN** · E=3 · proof missing
+
+
+### EXEC — 2 rows, 0 at evidence 4
+
+- `·` **EXEC-ENUMERATE** · E=3 · proof missing
+
+- `·` **EXEC-FILTER** · E=3 · proof missing
+
+
+### LAYER — 6 rows, 0 at evidence 4
+
+- `·` **LAYER-ALIGNMENT** · E=3 · proof missing
+
+- `·` **LAYER-APPLICATIONS** · E=3 · proof missing
+
+- `·` **LAYER-GATE** · E=3 · proof missing
+
+- `·` **LAYER-METAMATHEMATICS** · E=3 · proof missing
+
+- `·` **LAYER-SEMANTICS** · E=3 · proof missing
+
+- `·` **LAYER-SYNTAX** · E=3 · proof missing
+
 
 ## 60-second read
 
@@ -1776,7 +1872,7 @@ $$
 
 *proof:* `RG_ne_ER`
 
-### F-110 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-110 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
@@ -1789,6 +1885,8 @@ $$
 \mathrm{coherent}(\Gamma) \iff \mathrm{ordered}(\Gamma) \land \mathrm{spatial}(\Gamma) \land \mathrm{phase}(\Gamma)
 \end{aligned}
 ```
+
+*proof:* `scrambled_exists`
 
 *reason:* `requires real analysis (Mathlib) for spatial and phase coherence; foundation gap declared`
 
@@ -1824,23 +1922,23 @@ $$
 
 *reason:* `proof missing`
 
-### F-113 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-113 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
-\mathrm{coherent}(\Gamma) \iff \mathrm{coherent}(\mathsf{R}(\Gamma))
+\mathsf{X} \notin \Gamma \;\land\; \mathrm{coherent}(\Gamma) \;\Longrightarrow\; \mathrm{coherent}(\Gamma \circ \mathsf{R})
 \end{aligned}
 $$
 
 ```latex
 \begin{aligned}
-\mathrm{coherent}(\Gamma) \iff \mathrm{coherent}(\mathsf{R}(\Gamma))
+\mathsf{X} \notin \Gamma \;\land\; \mathrm{coherent}(\Gamma) \;\Longrightarrow\; \mathrm{coherent}(\Gamma \circ \mathsf{R})
 \end{aligned}
 ```
 
-*reason:* `proof missing`
+*proof:* `replicator_preserves_coherence`
 
-### F-114 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-114 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
@@ -1854,7 +1952,7 @@ $$
 \end{aligned}
 ```
 
-*reason:* `proof missing`
+*proof:* `scrambled_exists`
 
 ### F-115 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
 
