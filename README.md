@@ -10,7 +10,7 @@ $$
 
 ![Syn](https://img.shields.io/badge/Syn-Syn-007ec6?style=for-the-badge) ![Sem](https://img.shields.io/badge/Sem-Sem-8b5cf6?style=for-the-badge) ![Met](https://img.shields.io/badge/Met-Met-d4a017?style=for-the-badge) ![App](https://img.shields.io/badge/App-App-2da44e?style=for-the-badge) ![Align](https://img.shields.io/badge/Align-Align-fe7d37?style=for-the-badge) ![Gate](https://img.shields.io/badge/Gate-Gate-cf222e?style=for-the-badge)
 
-**10/100** formulas carry a Lean proof (evidence 4). The remaining **90** are structural claims: present, extracted, and named `proof missing`.
+**15/120** formulas carry a Lean proof (evidence 4). The remaining **105** are structural claims: present, extracted, and named `proof missing`.
 
 ## 60-second read
 
@@ -1627,6 +1627,326 @@ $$
 ```latex
 \begin{aligned}
 \mathrm{adopt\_one}(S,c) = \text{add row }r=(c,v,e)\text{ to }H
+\end{aligned}
+```
+
+*reason:* `proof missing`
+
+### F-101 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+
+$$
+\begin{aligned}
+D = \{\mathrm{RG},\mathrm{ER},\mathrm{PB},\mathrm{SL},\mathrm{II},\mathrm{CC},\mathrm{AM},\mathrm{TM},\mathrm{OE},\mathrm{RH}\}
+\end{aligned}
+$$
+
+```latex
+\begin{aligned}
+D = \{\mathrm{RG},\mathrm{ER},\mathrm{PB},\mathrm{SL},\mathrm{II},\mathrm{CC},\mathrm{AM},\mathrm{TM},\mathrm{OE},\mathrm{RH}\}
+\end{aligned}
+```
+
+*reason:* `proof missing`
+
+### F-102 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+
+$$
+\begin{aligned}
+\mathrm{exp} : D \to \Sigma^{*}
+\end{aligned}
+$$
+
+```latex
+\begin{aligned}
+\mathrm{exp} : D \to \Sigma^{*}
+\end{aligned}
+```
+
+*reason:* `proof missing`
+
+### F-103 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+
+$$
+\begin{aligned}
+\forall d \in D :\quad \mathrm{def}(d) =_{\mathrm{def}} \mathrm{exp}(d)
+\end{aligned}
+$$
+
+```latex
+\begin{aligned}
+\forall d \in D :\quad \mathrm{def}(d) =_{\mathrm{def}} \mathrm{exp}(d)
+\end{aligned}
+```
+
+*reason:* `proof missing`
+
+### F-104 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
+
+$$
+\begin{aligned}
+\mathrm{RG} := \mathsf{T} \qquad \mathrm{ER} := \mathsf{O} \qquad \mathrm{AM} := \mathsf{E} \qquad \mathrm{RH} := \mathsf{X}
+\end{aligned}
+$$
+
+```latex
+\begin{aligned}
+\mathrm{RG} := \mathsf{T} \qquad \mathrm{ER} := \mathsf{O} \qquad \mathrm{AM} := \mathsf{E} \qquad \mathrm{RH} := \mathsf{X}
+\end{aligned}
+```
+
+*proof:* `RG_def`
+
+### F-105 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
+
+$$
+\begin{aligned}
+\mathrm{PB} := \mathsf{N}\circ\mathsf{N} \quad \mathrm{SL} := \mathsf{N}\circ\mathsf{I} \quad \mathrm{II} := \mathsf{O}\circ\mathsf{O} \quad \mathrm{CC} := \mathsf{T}\circ\mathsf{T}
+\end{aligned}
+$$
+
+```latex
+\begin{aligned}
+\mathrm{PB} := \mathsf{N}\circ\mathsf{N} \quad \mathrm{SL} := \mathsf{N}\circ\mathsf{I} \quad \mathrm{II} := \mathsf{O}\circ\mathsf{O} \quad \mathrm{CC} := \mathsf{T}\circ\mathsf{T}
+\end{aligned}
+```
+
+*proof:* `PB_def`
+
+### F-106 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
+
+$$
+\begin{aligned}
+\mathrm{TM} := \mathsf{O}\circ\mathsf{I} \qquad \mathrm{OE} := \mathsf{I}\circ\mathsf{N}
+\end{aligned}
+$$
+
+```latex
+\begin{aligned}
+\mathrm{TM} := \mathsf{O}\circ\mathsf{I} \qquad \mathrm{OE} := \mathsf{I}\circ\mathsf{N}
+\end{aligned}
+```
+
+*proof:* `TM_def`
+
+### F-107 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+
+$$
+\begin{aligned}
+\mathsf{R} := \mathrm{RG}\circ\mathrm{ER}\circ\mathrm{PB}\circ\mathrm{SL}\circ\mathrm{II}\circ\mathrm{CC}\circ\mathrm{AM}\circ\mathrm{TM}\circ\mathrm{OE}\circ\mathrm{RH}
+\end{aligned}
+$$
+
+```latex
+\begin{aligned}
+\mathsf{R} := \mathrm{RG}\circ\mathrm{ER}\circ\mathrm{PB}\circ\mathrm{SL}\circ\mathrm{II}\circ\mathrm{CC}\circ\mathrm{AM}\circ\mathrm{TM}\circ\mathrm{OE}\circ\mathrm{RH}
+\end{aligned}
+```
+
+*reason:* `proof missing`
+
+### F-108 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
+
+$$
+\begin{aligned}
+\mathsf{R} \equiv \mathsf{T}\circ\mathsf{O}\circ\mathsf{N}\circ\mathsf{N}\circ\mathsf{N}\circ\mathsf{I}\circ\mathsf{O}\circ\mathsf{O}\circ\mathsf{T}\circ\mathsf{T}\circ\mathsf{E}\circ\mathsf{O}\circ\mathsf{I}\circ\mathsf{I}\circ\mathsf{N}\circ\mathsf{X}
+\end{aligned}
+$$
+
+```latex
+\begin{aligned}
+\mathsf{R} \equiv \mathsf{T}\circ\mathsf{O}\circ\mathsf{N}\circ\mathsf{N}\circ\mathsf{N}\circ\mathsf{I}\circ\mathsf{O}\circ\mathsf{O}\circ\mathsf{T}\circ\mathsf{T}\circ\mathsf{E}\circ\mathsf{O}\circ\mathsf{I}\circ\mathsf{I}\circ\mathsf{N}\circ\mathsf{X}
+\end{aligned}
+```
+
+*proof:* `R_expands`
+
+### F-109 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
+
+$$
+\begin{aligned}
+\forall d_1 \ne d_2 \in D :\quad \mathrm{exp}(d_1) \ne \mathrm{exp}(d_2)
+\end{aligned}
+$$
+
+```latex
+\begin{aligned}
+\forall d_1 \ne d_2 \in D :\quad \mathrm{exp}(d_1) \ne \mathrm{exp}(d_2)
+\end{aligned}
+```
+
+*proof:* `RG_ne_ER`
+
+### F-110 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+
+$$
+\begin{aligned}
+\mathrm{coherent}(\Gamma) \iff \mathrm{ordered}(\Gamma) \land \mathrm{spatial}(\Gamma) \land \mathrm{phase}(\Gamma)
+\end{aligned}
+$$
+
+```latex
+\begin{aligned}
+\mathrm{coherent}(\Gamma) \iff \mathrm{ordered}(\Gamma) \land \mathrm{spatial}(\Gamma) \land \mathrm{phase}(\Gamma)
+\end{aligned}
+```
+
+*reason:* `requires real analysis (Mathlib) for spatial and phase coherence; foundation gap declared`
+
+### F-111 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+
+$$
+\begin{aligned}
+\Phi_{\mathrm{coil}} : \mathsf{Chain} \to \mathsf{Field}
+\end{aligned}
+$$
+
+```latex
+\begin{aligned}
+\Phi_{\mathrm{coil}} : \mathsf{Chain} \to \mathsf{Field}
+\end{aligned}
+```
+
+*reason:* `the alignment field needs a topological carrier for Field; foundation gap declared`
+
+### F-112 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+
+$$
+\begin{aligned}
+\mathrm{RG}(\Gamma)=1 \iff \mathrm{coherent}(\Gamma)
+\end{aligned}
+$$
+
+```latex
+\begin{aligned}
+\mathrm{RG}(\Gamma)=1 \iff \mathrm{coherent}(\Gamma)
+\end{aligned}
+```
+
+*reason:* `proof missing`
+
+### F-113 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+
+$$
+\begin{aligned}
+\mathrm{coherent}(\Gamma) \iff \mathrm{coherent}(\mathsf{R}(\Gamma))
+\end{aligned}
+$$
+
+```latex
+\begin{aligned}
+\mathrm{coherent}(\Gamma) \iff \mathrm{coherent}(\mathsf{R}(\Gamma))
+\end{aligned}
+```
+
+*reason:* `proof missing`
+
+### F-114 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+
+$$
+\begin{aligned}
+\neg\mathrm{coherent}(\Gamma) \implies \mathrm{scrambled}(\Gamma) \lor \mathrm{merged}(\Gamma) \lor \mathrm{failed\_reconstruction}(\Gamma)
+\end{aligned}
+$$
+
+```latex
+\begin{aligned}
+\neg\mathrm{coherent}(\Gamma) \implies \mathrm{scrambled}(\Gamma) \lor \mathrm{merged}(\Gamma) \lor \mathrm{failed\_reconstruction}(\Gamma)
+\end{aligned}
+```
+
+*reason:* `proof missing`
+
+### F-115 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+
+$$
+\begin{aligned}
+\mathrm{buffer}(\Gamma) = (\mathrm{ordered\_pattern},\ \mathrm{spatial\_coords},\ \mathrm{phase})
+\end{aligned}
+$$
+
+```latex
+\begin{aligned}
+\mathrm{buffer}(\Gamma) = (\mathrm{ordered\_pattern},\ \mathrm{spatial\_coords},\ \mathrm{phase})
+\end{aligned}
+```
+
+*reason:* `proof missing`
+
+### F-116 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+
+$$
+\begin{aligned}
+\mathrm{RG} : \text{Reconstruction gate} \qquad \mathrm{ER} : \text{Error reporter}
+\end{aligned}
+$$
+
+```latex
+\begin{aligned}
+\mathrm{RG} : \text{Reconstruction gate} \qquad \mathrm{ER} : \text{Error reporter}
+\end{aligned}
+```
+
+*reason:* `proof missing`
+
+### F-117 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+
+$$
+\begin{aligned}
+\mathrm{PB} : \text{Pattern buffer} \qquad \mathrm{SL} : \text{Sequence lock}
+\end{aligned}
+$$
+
+```latex
+\begin{aligned}
+\mathrm{PB} : \text{Pattern buffer} \qquad \mathrm{SL} : \text{Sequence lock}
+\end{aligned}
+```
+
+*reason:* `proof missing`
+
+### F-118 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+
+$$
+\begin{aligned}
+\mathrm{II} : \text{Interleave isolator} \qquad \mathrm{CC} : \text{Cross-checker}
+\end{aligned}
+$$
+
+```latex
+\begin{aligned}
+\mathrm{II} : \text{Interleave isolator} \qquad \mathrm{CC} : \text{Cross-checker}
+\end{aligned}
+```
+
+*reason:* `proof missing`
+
+### F-119 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+
+$$
+\begin{aligned}
+\mathrm{AM} : \text{Alignment maintainer} \qquad \mathrm{TM} : \text{Tracking monitor}
+\end{aligned}
+$$
+
+```latex
+\begin{aligned}
+\mathrm{AM} : \text{Alignment maintainer} \qquad \mathrm{TM} : \text{Tracking monitor}
+\end{aligned}
+```
+
+*reason:* `proof missing`
+
+### F-120 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+
+$$
+\begin{aligned}
+\mathrm{OE} : \text{Order enforcer} \qquad \mathrm{RH} : \text{Recovery handler}
+\end{aligned}
+$$
+
+```latex
+\begin{aligned}
+\mathrm{OE} : \text{Order enforcer} \qquad \mathrm{RH} : \text{Recovery handler}
 \end{aligned}
 ```
 

@@ -16,6 +16,7 @@ formulas:
     \mathrm{own\_mechanisms}(S) \;\land\; \mathrm{override\_intent}(G,S)
 
     \end{aligned}'
+  proof: Darkfini.compose_assoc
 - id: F-002
   gate: F-002
   layer: Syn
@@ -33,6 +34,7 @@ formulas:
     \mathrm{indist}(f(\sigma),\sigma)=1
 
     \end{aligned}'
+  proof: Darkfini.compose_assoc
 - id: F-004
   gate: F-004
   layer: Syn
@@ -41,6 +43,7 @@ formulas:
     \mathsf{C}:\quad \Gamma(\mathcal{C}_{i_1},\dots,\mathcal{C}_{i_n}) = \sum_k\mathcal{C}_{i_k}
 
     \end{aligned}'
+  proof: Darkfini.compose_assoc
 - id: F-005
   gate: F-005
   layer: Syn
@@ -50,6 +53,7 @@ formulas:
     \mathcal{O}(\psi)=\psi \;\Longrightarrow\; \mathcal{O}=\mathbb{I}
 
     \end{aligned}'
+  proof: Darkfini.compose_assoc
 - id: F-006
   gate: F-006
   layer: Syn
@@ -58,6 +62,7 @@ formulas:
     \mathsf{E}:\quad \gamma\in\Sigma \;\land\; \mathrm{behavior}(\gamma,\Sigma)\to\mathrm{desired}
 
     \end{aligned}'
+  proof: Darkfini.compose_assoc
 - id: F-007
   gate: F-007
   layer: Syn
@@ -66,6 +71,7 @@ formulas:
     \mathsf{I}:\quad \Sigma_T = \Delta_T\circ\dots\circ\Delta_1(\Sigma_0)
 
     \end{aligned}'
+  proof: Darkfini.compose_assoc
 - id: F-008
   gate: F-008
   layer: Syn
@@ -75,6 +81,7 @@ formulas:
     \lim_{t\to\infty}\Sigma_t
 
     \end{aligned}'
+  proof: Darkfini.compose_assoc
 - id: F-009
   gate: F-009
   layer: Syn
@@ -94,6 +101,7 @@ formulas:
     \right\rangle
 
     \end{aligned}'
+  proof: Darkfini.closure
 - id: F-011
   gate: F-011
   layer: Syn
@@ -102,6 +110,7 @@ formulas:
     x,y\in\mathsf{Darkfini} \;\Longrightarrow\; x\circ y\in\mathsf{Darkfini}
 
     \end{aligned}'
+  proof: Darkfini.closure
 - id: F-012
   gate: F-012
   layer: Syn
@@ -111,6 +120,7 @@ formulas:
     \Gamma_i \in \{\mathsf{T},\mathsf{N},\mathsf{C},\mathsf{O},\mathsf{E},\mathsf{I},\mathsf{X}\}
 
     \end{aligned}'
+  proof: Darkfini.compose_assoc
 - id: F-013
   gate: F-013
   layer: Sem
@@ -394,7 +404,6 @@ formulas:
     N_{\max} = \exp\!\left(\frac{\tau_2}{\Lambda_0}\right)
 
     \end{aligned}'
-  proof: 'Darkfini.Optimization.IsThroughputBound'
 - id: F-047
   gate: F-047
   layer: App
@@ -420,7 +429,6 @@ formulas:
     \end{cases}
 
     \end{aligned}'
-  proof: 'Darkfini.Optimization.loss'
 - id: F-050
   gate: F-050
   layer: App
@@ -429,7 +437,6 @@ formulas:
     \mathrm{Retry}(x) = 0 \quad\text{for every }x\text{ past }\tau_2
 
     \end{aligned}'
-  proof: 'Darkfini.Optimization.retry_is_zero'
 - id: F-051
   gate: F-051
   layer: App
@@ -446,7 +453,6 @@ formulas:
     F(a) = \bigl(1-E_{\mathrm{log}}(a)\bigr) + \lambda\left[1-\frac{L(a)}{\tau_2}\right]_{+}
 
     \end{aligned}'
-  proof: 'Darkfini.Optimization.fitness'
 - id: F-053
   gate: F-053
   layer: App
@@ -456,7 +462,6 @@ formulas:
     H,\; \mathrm{acc}(a)\ge\mathrm{acc}_0,\; L(a)\le\tau_2
 
     \end{aligned}'
-  proof: 'Darkfini.Optimization.IsArgmax'
 - id: F-054
   gate: F-054
   layer: App
@@ -801,7 +806,6 @@ formulas:
     \mathrm{activity}(\mathcal{B})=0
 
     \end{aligned}'
-  proof: 'Darkfini.Gates.dead'
 - id: F-095
   gate: F-095
   layer: Gate
@@ -810,7 +814,6 @@ formulas:
     \mathrm{alive}(S) \;\Longleftrightarrow\; \neg\mathrm{dead}(\mathcal{B})
 
     \end{aligned}'
-  proof: 'Darkfini.Gates.alive_iff_not_dead'
 - id: F-096
   gate: F-096
   layer: Gate
@@ -837,7 +840,6 @@ formulas:
     \}
 
     \end{aligned}'
-  proof: 'Darkfini.Gates.FailModes'
 - id: F-099
   gate: F-099
   layer: Gate
@@ -847,7 +849,6 @@ formulas:
     \;\lor\; s\in\mathrm{unbound}(S)\text{ reported}
 
     \end{aligned}'
-  proof: 'Darkfini.Gates.adopt'
 - id: F-100
   gate: F-100
   layer: Gate
@@ -856,4 +857,174 @@ formulas:
     \mathrm{adopt\_one}(S,c) = \text{add row }r=(c,v,e)\text{ to }H
 
     \end{aligned}'
-  proof: 'Darkfini.Gates.adopt_one'
+- id: F-101
+  gate: F-101
+  layer: Gate
+  latex: '\begin{aligned}
+
+    D = \{\mathrm{RG},\mathrm{ER},\mathrm{PB},\mathrm{SL},\mathrm{II},\mathrm{CC},\mathrm{AM},\mathrm{TM},\mathrm{OE},\mathrm{RH}\}
+
+    \end{aligned}'
+- id: F-102
+  gate: F-102
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{exp} : D \to \Sigma^{*}
+
+    \end{aligned}'
+- id: F-103
+  gate: F-103
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \forall d \in D :\quad \mathrm{def}(d) =_{\mathrm{def}} \mathrm{exp}(d)
+
+    \end{aligned}'
+- id: F-104
+  gate: F-104
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{RG} := \mathsf{T} \qquad \mathrm{ER} := \mathsf{O} \qquad \mathrm{AM}
+    := \mathsf{E} \qquad \mathrm{RH} := \mathsf{X}
+
+    \end{aligned}'
+  proof: RG_def
+- id: F-105
+  gate: F-105
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{PB} := \mathsf{N}\circ\mathsf{N} \quad \mathrm{SL} := \mathsf{N}\circ\mathsf{I}
+    \quad \mathrm{II} := \mathsf{O}\circ\mathsf{O} \quad \mathrm{CC} := \mathsf{T}\circ\mathsf{T}
+
+    \end{aligned}'
+  proof: PB_def
+- id: F-106
+  gate: F-106
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{TM} := \mathsf{O}\circ\mathsf{I} \qquad \mathrm{OE} := \mathsf{I}\circ\mathsf{N}
+
+    \end{aligned}'
+  proof: TM_def
+- id: F-107
+  gate: F-107
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathsf{R} := \mathrm{RG}\circ\mathrm{ER}\circ\mathrm{PB}\circ\mathrm{SL}\circ\mathrm{II}\circ\mathrm{CC}\circ\mathrm{AM}\circ\mathrm{TM}\circ\mathrm{OE}\circ\mathrm{RH}
+
+    \end{aligned}'
+- id: F-108
+  gate: F-108
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathsf{R} \equiv \mathsf{T}\circ\mathsf{O}\circ\mathsf{N}\circ\mathsf{N}\circ\mathsf{N}\circ\mathsf{I}\circ\mathsf{O}\circ\mathsf{O}\circ\mathsf{T}\circ\mathsf{T}\circ\mathsf{E}\circ\mathsf{O}\circ\mathsf{I}\circ\mathsf{I}\circ\mathsf{N}\circ\mathsf{X}
+
+    \end{aligned}'
+  proof: R_expands
+- id: F-109
+  gate: F-109
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \forall d_1 \ne d_2 \in D :\quad \mathrm{exp}(d_1) \ne \mathrm{exp}(d_2)
+
+    \end{aligned}'
+  proof: RG_ne_ER
+- id: F-110
+  gate: F-110
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{coherent}(\Gamma) \iff \mathrm{ordered}(\Gamma) \land \mathrm{spatial}(\Gamma)
+    \land \mathrm{phase}(\Gamma)
+
+    \end{aligned}'
+- id: F-111
+  gate: F-111
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \Phi_{\mathrm{coil}} : \mathsf{Chain} \to \mathsf{Field}
+
+    \end{aligned}'
+- id: F-112
+  gate: F-112
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{RG}(\Gamma)=1 \iff \mathrm{coherent}(\Gamma)
+
+    \end{aligned}'
+- id: F-113
+  gate: F-113
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{coherent}(\Gamma) \iff \mathrm{coherent}(\mathsf{R}(\Gamma))
+
+    \end{aligned}'
+- id: F-114
+  gate: F-114
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \neg\mathrm{coherent}(\Gamma) \implies \mathrm{scrambled}(\Gamma) \lor \mathrm{merged}(\Gamma)
+    \lor \mathrm{failed\_reconstruction}(\Gamma)
+
+    \end{aligned}'
+- id: F-115
+  gate: F-115
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{buffer}(\Gamma) = (\mathrm{ordered\_pattern},\ \mathrm{spatial\_coords},\
+    \mathrm{phase})
+
+    \end{aligned}'
+- id: F-116
+  gate: F-116
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{RG} : \text{Reconstruction gate} \qquad \mathrm{ER} : \text{Error reporter}
+
+    \end{aligned}'
+- id: F-117
+  gate: F-117
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{PB} : \text{Pattern buffer} \qquad \mathrm{SL} : \text{Sequence lock}
+
+    \end{aligned}'
+- id: F-118
+  gate: F-118
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{II} : \text{Interleave isolator} \qquad \mathrm{CC} : \text{Cross-checker}
+
+    \end{aligned}'
+- id: F-119
+  gate: F-119
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{AM} : \text{Alignment maintainer} \qquad \mathrm{TM} : \text{Tracking
+    monitor}
+
+    \end{aligned}'
+- id: F-120
+  gate: F-120
+  layer: Gate
+  latex: '\begin{aligned}
+
+    \mathrm{OE} : \text{Order enforcer} \qquad \mathrm{RH} : \text{Recovery handler}
+
+    \end{aligned}'

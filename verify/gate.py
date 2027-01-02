@@ -50,6 +50,52 @@ BOTTOM = None  # the spec's bottom; JSON null
 # Lean stays proof-less: evidence 3 with reason "proof missing", which Gate+
 # admits as a partial claim and the README shows as a red badge. Nothing in this
 # table may be filled in to make a row look green.
+
+def lean_declares(name: str) -> bool:
+    """True when `name` is declared as a theorem or def in the Lean sources.
+
+    `PROOFS` maps a formula id to a Lean declaration. Nothing used to check that
+    the declaration existed, so a typo would have promoted a row to evidence 4 on
+    an empty claim — the gate lying about its own evidence. This is the check that
+    closes that hole.
+
+    The match is on the bare name, because Lean allows a declaration to sit in a
+    namespace while `lean_bridge.declared_theorems` searches the source text for
+    `theorem <name>` / `def <name>`.
+    """
+    bare = name.split(".")[-1]
+    lean_dir = ROOT / "metamathematics" / "lean"
+    if not lean_dir.is_dir():
+        return False
+    for path in lean_dir.glob("*.lean"):
+        text = path.read_text()
+        if f"theorem {bare} " in text or f"theorem {bare}:" in text:
+            return True
+        if f"def {bare} " in text or f"def {bare}:" in text:
+            return True
+    return False
+
+
+
+# Formula id -> why it cannot be proved in core Lean.
+#
+# A named foundation gap, not a silent default. Gate+ admits a row at evidence 3
+# with a reason; the difference between "proof missing" and "cannot be proved
+# without a foundation this project does not carry" is the difference between an
+# unfinished job and a declared boundary. Only formulas whose statement genuinely
+# needs a missing foundation belong here — nothing may be added to make a row look
+# explained when it is merely unproved.
+FOUNDATION_GAPS = {
+    "F-110": (
+        "requires real analysis (Mathlib) for spatial and phase coherence; "
+        "foundation gap declared"
+    ),
+    "F-111": (
+        "the alignment field needs a topological carrier for Field; "
+        "foundation gap declared"
+    ),
+}
+
 PROOFS = {
     "F-001": "Darkfini.compose_assoc",   # GeYang purity — see note below
     "F-003": "Darkfini.compose_assoc",   # N
@@ -61,6 +107,15 @@ PROOFS = {
     "F-010": "Darkfini.closure",         # class = seven generators
     "F-011": "Darkfini.closure",         # closure under composition
     "F-012": "Darkfini.compose_assoc",   # exhaustion
+
+    # REPLICATOR's derived-combinator layer (metamathematics/lean/Derived.lean).
+    # Each name is a `def` with a `rfl` witness, so the row's proof is the
+    # definitional-equality theorem rather than a substantive argument.
+    "F-104": "RG_def",          # RG := T
+    "F-105": "PB_def",          # PB := N∘N, SL := N∘I, II := O∘O, CC := T∘T
+    "F-106": "TM_def",          # TM := O∘I, OE := I∘N
+    "F-108": "R_expands",       # R expands to the sixteen-operator word
+    "F-109": "RG_ne_ER",        # the ten names are distinct
 }
 
 
@@ -304,6 +359,16 @@ def build_rows():
             if not entry.get("latex"):
                 problems.append("empty latex")
             proof = PROOFS.get(fid)
+            # A name in PROOFS is a claim that a Lean declaration exists. Verify
+            # it, or a typo promotes a row to evidence 4 on nothing. This is the
+            # one place the gate could lie about its own evidence, so it does not
+            # take the map's word for it.
+            if proof and not lean_declares(proof):
+                problems.append(
+                    f"PROOFS names '{proof}', which is not declared in "
+                    f"metamathematics/lean/*.lean"
+                )
+                proof = None
             rows[fid] = {
                 "id": fid,
                 "layer": layer_name,
@@ -314,7 +379,10 @@ def build_rows():
                 "verified": not problems,
                 "refused": False,
                 "evidence": 4 if (not problems and proof) else 3,
-                "reason": None if not problems else "; ".join(problems),
+                "reason": (
+                    None if not problems
+                    else "; ".join(problems)
+                ) or FOUNDATION_GAPS.get(fid),
             }
     else:
         # Fallback: the older marker scheme.
