@@ -22,13 +22,19 @@ Rows that are not formulas: alignments, executable checks, layer markers, and th
 
 - `✓` **REPLICATOR-CC** · E=4 · derived combinator CC (cites F-105)
 
+- `·` **REPLICATOR-COHERENT** · E=3 · proof missing
+
 - `✓` **REPLICATOR-ER** · E=4 · derived combinator ER (cites F-104)
 
 - `✓` **REPLICATOR-II** · E=4 · derived combinator II (cites F-105)
 
 - `✓` **REPLICATOR-OE** · E=4 · derived combinator OE (cites F-106)
 
+- `✓` **REPLICATOR-ORDEREDAPPEND** · E=4 · derived combinator ORDEREDAPPEND (cites F-113)
+
 - `✓` **REPLICATOR-PB** · E=4 · derived combinator PB (cites F-105)
+
+- `✓` **REPLICATOR-PRESERVES** · E=4 · derived combinator PRESERVES (cites F-113)
 
 - `✓` **REPLICATOR-R** · E=4 · derived combinator R (cites F-108)
 
@@ -36,17 +42,11 @@ Rows that are not formulas: alignments, executable checks, layer markers, and th
 
 - `✓` **REPLICATOR-RH** · E=4 · derived combinator RH (cites F-104)
 
+- `✓` **REPLICATOR-SCRAMBLED** · E=4 · derived combinator SCRAMBLED (cites F-114)
+
 - `✓` **REPLICATOR-SL** · E=4 · derived combinator SL (cites F-105)
 
 - `✓` **REPLICATOR-TM** · E=4 · derived combinator TM (cites F-106)
-
-- `·` **REPLICATOR-coherent** · E=3 · proof missing
-
-- `✓` **REPLICATOR-ordered_append** · E=4 · derived combinator ordered_append (cites F-113)
-
-- `✓` **REPLICATOR-preserves** · E=4 · derived combinator preserves (cites F-113)
-
-- `✓` **REPLICATOR-scrambled** · E=4 · derived combinator scrambled (cites F-114)
 
 
 ### ALIGN — 17 rows, 0 at evidence 4
