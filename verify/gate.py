@@ -62,7 +62,10 @@ REPLICATOR_ROWS = (
     ("TM",  "F-106", "TM_def"),
     ("OE",  "F-106", "OE_def"),
     ("RH",  "F-104", "RH_def"),
-    ("COHERENT",      "F-110", None),
+    ("COHERENT",      "F-110", "a_coherent_field_exists"),
+    ("SPATIAL",       "F-110", "spatial_gap_is_incoherent"),
+    ("PHASE",         "F-110", "phase_drift_is_incoherent"),
+    ("DECOHERE",      "F-114", "any_conjunct_failure_is_incoherence"),
     ("PRESERVES",     "F-113", "replicator_preserves_coherence"),
     ("SCRAMBLED",     "F-114", "scrambled_exists"),
     ("ORDEREDAPPEND", "F-113", "ordered_append_terminator"),
@@ -110,10 +113,6 @@ def lean_declares(name: str) -> bool:
 # needs a missing foundation belong here — nothing may be added to make a row look
 # explained when it is merely unproved.
 FOUNDATION_GAPS = {
-    "F-110": (
-        "requires real analysis (Mathlib) for spatial and phase coherence; "
-        "foundation gap declared"
-    ),
 
 }
 
@@ -146,7 +145,7 @@ PROOFS = {
     "F-107": "R_is_composed",
     # Coherence (Coherence.lean). These make F-110, F-113 and F-114 provable
     # rather than decorative — the predicates they are about now exist.
-    "F-110": "scrambled_exists",
+    "F-110": "a_coherent_field_exists",
     "F-111": "phi_coil_pattern",              # coherent is not vacuous
     "F-113": "replicator_preserves_coherence", # the coil's preservation claim
     "F-114": "scrambled_exists",              # the failure mode has a witness

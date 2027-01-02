@@ -949,7 +949,7 @@ formulas:
     \land \mathrm{phase}(\Gamma)
 
     \end{aligned}'
-  proof: scrambled_exists
+  proof: a_coherent_field_exists
 - id: F-111
   gate: F-111
   layer: Gate
