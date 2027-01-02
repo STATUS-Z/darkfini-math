@@ -404,6 +404,7 @@ formulas:
     N_{\max} = \exp\!\left(\frac{\tau_2}{\Lambda_0}\right)
 
     \end{aligned}'
+  proof: zero_within_bound
 - id: F-047
   gate: F-047
   layer: App
@@ -429,6 +430,7 @@ formulas:
     \end{cases}
 
     \end{aligned}'
+  proof: loss_is_decided
 - id: F-050
   gate: F-050
   layer: App
@@ -437,6 +439,7 @@ formulas:
     \mathrm{Retry}(x) = 0 \quad\text{for every }x\text{ past }\tau_2
 
     \end{aligned}'
+  proof: retry_is_zero
 - id: F-051
   gate: F-051
   layer: App
@@ -453,6 +456,7 @@ formulas:
     F(a) = \bigl(1-E_{\mathrm{log}}(a)\bigr) + \lambda\left[1-\frac{L(a)}{\tau_2}\right]_{+}
 
     \end{aligned}'
+  proof: fitness_at_cutoff
 - id: F-053
   gate: F-053
   layer: App
@@ -462,6 +466,7 @@ formulas:
     H,\; \mathrm{acc}(a)\ge\mathrm{acc}_0,\; L(a)\le\tau_2
 
     \end{aligned}'
+  proof: argmax_dominates
 - id: F-054
   gate: F-054
   layer: App
@@ -637,6 +642,7 @@ formulas:
     \mathcal{A}_{I_1\circ I_2}
 
     \end{aligned}'
+  proof: Align.compose
 - id: F-075
   gate: F-075
   layer: Gate
@@ -680,6 +686,7 @@ formulas:
     \mathrm{LeanProve}(X) \;\cup\; \mathrm{Witness}(X)
 
     \end{aligned}'
+  proof: Discovery.second_round_adds_nothing
 - id: F-080
   gate: F-080
   layer: Gate
@@ -715,6 +722,7 @@ formulas:
     r\in H: r.n=c \;\land\; r.v\neq\bot \right]
 
     \end{aligned}'
+  proof: Admission.adm_monotone
 - id: F-084
   gate: F-084
   layer: Gate
@@ -806,6 +814,7 @@ formulas:
     \mathrm{activity}(\mathcal{B})=0
 
     \end{aligned}'
+  proof: dead_iff_both_zero
 - id: F-095
   gate: F-095
   layer: Gate
@@ -814,6 +823,7 @@ formulas:
     \mathrm{alive}(S) \;\Longleftrightarrow\; \neg\mathrm{dead}(\mathcal{B})
 
     \end{aligned}'
+  proof: alive_iff_not_dead
 - id: F-096
   gate: F-096
   layer: Gate
@@ -840,6 +850,7 @@ formulas:
     \}
 
     \end{aligned}'
+  proof: failmodes_nodup
 - id: F-099
   gate: F-099
   layer: Gate
@@ -849,6 +860,7 @@ formulas:
     \;\lor\; s\in\mathrm{unbound}(S)\text{ reported}
 
     \end{aligned}'
+  proof: adopt_of_all_accounted
 - id: F-100
   gate: F-100
   layer: Gate
@@ -857,6 +869,7 @@ formulas:
     \mathrm{adopt\_one}(S,c) = \text{add row }r=(c,v,e)\text{ to }H
 
     \end{aligned}'
+  proof: adopt_one_preserves
 - id: F-101
   gate: F-101
   layer: Gate

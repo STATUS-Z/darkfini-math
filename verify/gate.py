@@ -137,6 +137,25 @@ PROOFS = {
     "F-108": "R_expands",       # R expands to the sixteen-operator word
     "F-109": "RG_ne_ER",        # the ten names are distinct
 
+    # Recovered: these were proved before the registry stopped emitting `proof:`.
+    # Where the old name was a `def`, the theorem that states the property is used
+    # instead, because a definition does not prove anything.
+    "F-046": "zero_within_bound",     # IsThroughputBound is satisfiable
+    "F-049": "loss_is_decided",       # the two-case split is total
+    "F-050": "retry_is_zero",         # Retry(x) = 0 identically
+    "F-052": "fitness_at_cutoff",     # the fitness formula at the cutoff
+    "F-053": "argmax_dominates",      # a* dominates every admissible candidate
+    "F-094": "dead_iff_both_zero",    # dead(B) <-> boundary empty and activity 0
+    "F-095": "alive_iff_not_dead",    # alive is the negation of dead
+    # Newly stated in Lean (Discovery.lean). These three had no declaration at
+    # all — unlike F-046..F-100, which were proved and then disconnected.
+    "F-074": "Align.compose",                     # alignment is closed under composition
+    "F-079": "Discovery.second_round_adds_nothing", # the mu reaches a fixpoint
+    "F-083": "Admission.adm_monotone",            # admission is monotone in history
+    "F-098": "failmodes_nodup",       # the five fail modes are distinct
+    "F-099": "adopt_of_all_accounted", # adopt holds when every symbol is accounted
+    "F-100": "adopt_one_preserves",   # adoption is monotone
+
     # The layer's shape. A definition is not a proof obligation, but the two
     # formulas that assert *what the layer is* should be checkable against it.
     "F-101": "names_are_ten",
