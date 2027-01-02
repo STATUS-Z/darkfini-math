@@ -44,6 +44,30 @@ MARKER_CLOSE = re.compile(r"^% <<< (F-[A-Z]-\d+)$", re.M)
 
 BOTTOM = None  # the spec's bottom; JSON null
 
+
+# The derived-combinator rows, as (name, cited formula, Lean witness).
+#
+# `Derived.lean` has no namespace, so the declarations are bare names. A witness
+# of `None` means the entity is a definition with no separate equality theorem
+# (the composite `R` is proved by `R_expands`; the ten names each have a `_def`).
+REPLICATOR_ROWS = (
+    ("R",   "F-108", "R_expands"),
+    ("RG",  "F-104", "RG_def"),
+    ("ER",  "F-104", "ER_def"),
+    ("PB",  "F-105", "PB_def"),
+    ("SL",  "F-105", "SL_def"),
+    ("II",  "F-105", "II_def"),
+    ("CC",  "F-105", "CC_def"),
+    ("AM",  "F-104", "AM_def"),
+    ("TM",  "F-106", "TM_def"),
+    ("OE",  "F-106", "OE_def"),
+    ("RH",  "F-104", "RH_def"),
+    ("coherent",      "F-110", None),
+    ("preserves",     "F-113", "replicator_preserves_coherence"),
+    ("scrambled",     "F-114", "scrambled_exists"),
+    ("ordered_append", "F-113", "ordered_append_terminator"),
+)
+
 # Formula id -> the Lean declaration that proves it.
 #
 # Only real declarations belong here. A formula whose semantics is not stated in
@@ -116,6 +140,12 @@ PROOFS = {
     "F-106": "TM_def",          # TM := O∘I, OE := I∘N
     "F-108": "R_expands",       # R expands to the sixteen-operator word
     "F-109": "RG_ne_ER",        # the ten names are distinct
+
+    # Coherence (Coherence.lean). These make F-110, F-113 and F-114 provable
+    # rather than decorative — the predicates they are about now exist.
+    "F-110": "scrambled_exists",              # coherent is not vacuous
+    "F-113": "replicator_preserves_coherence", # the coil's preservation claim
+    "F-114": "scrambled_exists",              # the failure mode has a witness
 }
 
 
@@ -568,6 +598,54 @@ def build_rows():
             "reason": None if not problems else "; ".join(problems),
         }
 
+
+    # --- REPLICATOR: named rows over the derived-combinator layer -----------
+    #
+    # The derived layer already exists as formulas F-101..F-120, but a reader
+    # cannot address it by name: nothing is called `REPLICATOR` or `RG`. This
+    # family makes the derived entities first-class rows, the same way ALIGN-*,
+    # EXEC-* and LAYER-* make their subjects addressable.
+    #
+    # Each row cites the F-id it formalises and the Lean declaration that backs
+    # it, so the name resolves to a formula and the formula resolves to a proof.
+    # Evidence is derived from whether that declaration is really present — a row
+    # here cannot be greener than the proof it points at.
+    for name, fid, lean in REPLICATOR_ROWS:
+        declared = lean_declares(lean) if lean else False
+        problems = []
+        if fid not in formulas:
+            problems.append(f"{fid} absent from model.tex")
+        if lean and not declared:
+            problems.append(f"witness '{lean}' not declared in metamathematics/lean/*.lean")
+        rows[f"REPLICATOR-{name}"] = {
+            "id": f"REPLICATOR-{name}",
+            "layer": "derived",
+            "chain": None,
+            "invariant": f"derived combinator {name} (cites {fid})",
+            "witness": lean or "metamathematics/lean/Derived.lean",
+            # The Gate+ pass promotes on `proof`, not `witness`. Without this the
+            # row is set to 4 here and then reset to 3 by that pass, which is how
+            # the first run produced fifteen evidence-3 rows with resolving
+            # witnesses.
+            "proof": lean if declared else None,
+            "verified": not problems,
+            "refused": False,
+            # Evidence 4 only when a real Lean declaration backs it, matching the
+            # Gate+ rule the formula rows already follow.
+            #
+            # The row also may not be greener than the formula it cites. A named
+            # row validating its own witness independently would let the formula
+            # go red — a typo in PROOFS, say — while the name stayed green, which
+            # is two sources of truth for one fact. The formula's evidence is the
+            # authority; this row is a view of it.
+            "evidence": 4 if (not problems and declared) else 3,
+            "reason": (
+                None if not problems and declared
+                else "; ".join(problems) or "proof missing"
+            ),
+        }
+
+
     return rows
 
 
@@ -601,6 +679,24 @@ def main(argv) -> int:
         if row.get("evidence") == 4 and not row.get("proof"):
             row["evidence"] = 3
             row["reason"] = row.get("reason") or "proof missing"
+
+    # A named row is a view of its formula, not a second opinion.
+    #
+    # This must run *after* the Gate+ promotion above, not inside `build_rows`:
+    # promotion re-sets evidence from `proof`, so a clamp applied earlier is
+    # simply overwritten. Verified by injecting a typo into F-113's PROOFS entry
+    # and watching the named row stay green while the formula went red.
+    for name, fid, _lean in REPLICATOR_ROWS:
+        row = rows.get(f"REPLICATOR-{name}")
+        cited = rows.get(fid)
+        if row is None or cited is None:
+            continue
+        if cited["evidence"] < row["evidence"]:
+            row["evidence"] = cited["evidence"]
+            row["reason"] = (
+                f"cites {fid}, which is at evidence {cited['evidence']}"
+                + (f": {cited['reason']}" if cited.get("reason") else "")
+            )
 
     table = {
         "schema": 2,

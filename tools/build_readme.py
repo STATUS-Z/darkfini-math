@@ -66,6 +66,37 @@ def render(reg, gate):
         f"extracted, and named `proof missing`.\n"
     )
 
+    # Named rows: families that are not formulas but are still gate rows.
+    #
+    # `ALIGN-*`, `EXEC-*`, `LAYER-*` and `REPLICATOR-*` exist in the gate table
+    # and were invisible here, because this renderer only walked the formula
+    # registry. A row a reader cannot find is a row that does not exist as far as
+    # the README is concerned — and the README is the machine-generated
+    # presentation of the gate.
+    families = {}
+    for rid, row in rows.items():
+        for fam in ("REPLICATOR", "ALIGN", "EXEC", "LAYER"):
+            if rid.startswith(fam + "-"):
+                families.setdefault(fam, []).append((rid, row))
+    if families:
+        out.append("## Named rows\n")
+        out.append(
+            "Rows that are not formulas: alignments, executable checks, layer "
+            "markers, and the derived-combinator layer.\n"
+        )
+        for fam in ("REPLICATOR", "ALIGN", "EXEC", "LAYER"):
+            if fam not in families:
+                continue
+            entries = sorted(families[fam])
+            e4 = sum(1 for _, r in entries if r.get("evidence") == 4)
+            out.append(f"### {fam} — {len(entries)} rows, {e4} at evidence 4\n")
+            for rid, row in entries:
+                ev = row.get("evidence")
+                mark = "✓" if ev == 4 else "·"
+                reason = row.get("reason") or row.get("invariant") or ""
+                out.append(f"- `{mark}` **{rid}** · E={ev} · {reason}\n")
+            out.append("")
+
     out.append("## 60-second read\n")
     out.append("<details><summary>Layers, semantics, gate rule</summary>\n")
     out.append(

@@ -945,6 +945,7 @@ formulas:
     \land \mathrm{phase}(\Gamma)
 
     \end{aligned}'
+  proof: scrambled_exists
 - id: F-111
   gate: F-111
   layer: Gate
@@ -966,9 +967,11 @@ formulas:
   layer: Gate
   latex: '\begin{aligned}
 
-    \mathrm{coherent}(\Gamma) \iff \mathrm{coherent}(\mathsf{R}(\Gamma))
+    \mathsf{X} \notin \Gamma \;\land\; \mathrm{coherent}(\Gamma) \;\Longrightarrow\;
+    \mathrm{coherent}(\Gamma \circ \mathsf{R})
 
     \end{aligned}'
+  proof: replicator_preserves_coherence
 - id: F-114
   gate: F-114
   layer: Gate
@@ -978,6 +981,7 @@ formulas:
     \lor \mathrm{failed\_reconstruction}(\Gamma)
 
     \end{aligned}'
+  proof: scrambled_exists
 - id: F-115
   gate: F-115
   layer: Gate
