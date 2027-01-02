@@ -10,7 +10,7 @@ $$
 
 ![Syn](https://img.shields.io/badge/Syn-Syn-007ec6?style=for-the-badge) ![Sem](https://img.shields.io/badge/Sem-Sem-8b5cf6?style=for-the-badge) ![Met](https://img.shields.io/badge/Met-Met-d4a017?style=for-the-badge) ![App](https://img.shields.io/badge/App-App-2da44e?style=for-the-badge) ![Align](https://img.shields.io/badge/Align-Align-fe7d37?style=for-the-badge) ![Gate](https://img.shields.io/badge/Gate-Gate-cf222e?style=for-the-badge)
 
-**18/120** formulas carry a Lean proof (evidence 4). The remaining **102** are structural claims: present, extracted, and named `proof missing`.
+**23/120** formulas carry a Lean proof (evidence 4). The remaining **97** are structural claims: present, extracted, and named `proof missing`.
 
 ## Named rows
 
@@ -1728,7 +1728,7 @@ $$
 
 *reason:* `proof missing`
 
-### F-101 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-101 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
@@ -1742,9 +1742,9 @@ D = \{\mathrm{RG},\mathrm{ER},\mathrm{PB},\mathrm{SL},\mathrm{II},\mathrm{CC},\m
 \end{aligned}
 ```
 
-*reason:* `proof missing`
+*proof:* `names_are_ten`
 
-### F-102 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-102 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
@@ -1758,9 +1758,9 @@ $$
 \end{aligned}
 ```
 
-*reason:* `proof missing`
+*proof:* `exp_def`
 
-### F-103 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-103 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
@@ -1774,7 +1774,7 @@ $$
 \end{aligned}
 ```
 
-*reason:* `proof missing`
+*proof:* `exp_injective`
 
 ### F-104 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
@@ -1824,7 +1824,7 @@ $$
 
 *proof:* `TM_def`
 
-### F-107 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-107 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
@@ -1838,7 +1838,7 @@ $$
 \end{aligned}
 ```
 
-*reason:* `proof missing`
+*proof:* `R_is_composed`
 
 ### F-108 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
@@ -1890,7 +1890,7 @@ $$
 
 *reason:* `requires real analysis (Mathlib) for spatial and phase coherence; foundation gap declared`
 
-### F-111 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
+### F-111 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-4-2da44e?style=for-the-badge) ![proof](https://img.shields.io/badge/proof-lean-d4a017?style=for-the-badge)
 
 $$
 \begin{aligned}
@@ -1904,7 +1904,7 @@ $$
 \end{aligned}
 ```
 
-*reason:* `the alignment field needs a topological carrier for Field; foundation gap declared`
+*proof:* `phi_coil_pattern`
 
 ### F-112 · Gate ![layer](https://img.shields.io/badge/layer-Gate-cf222e?style=for-the-badge) ![E](https://img.shields.io/badge/E-3-cf222e?style=for-the-badge)
 

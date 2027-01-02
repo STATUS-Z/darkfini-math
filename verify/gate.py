@@ -114,10 +114,7 @@ FOUNDATION_GAPS = {
         "requires real analysis (Mathlib) for spatial and phase coherence; "
         "foundation gap declared"
     ),
-    "F-111": (
-        "the alignment field needs a topological carrier for Field; "
-        "foundation gap declared"
-    ),
+
 }
 
 PROOFS = {
@@ -141,9 +138,16 @@ PROOFS = {
     "F-108": "R_expands",       # R expands to the sixteen-operator word
     "F-109": "RG_ne_ER",        # the ten names are distinct
 
+    # The layer's shape. A definition is not a proof obligation, but the two
+    # formulas that assert *what the layer is* should be checkable against it.
+    "F-101": "names_are_ten",
+    "F-102": "exp_def",
+    "F-103": "exp_injective",
+    "F-107": "R_is_composed",
     # Coherence (Coherence.lean). These make F-110, F-113 and F-114 provable
     # rather than decorative — the predicates they are about now exist.
-    "F-110": "scrambled_exists",              # coherent is not vacuous
+    "F-110": "scrambled_exists",
+    "F-111": "phi_coil_pattern",              # coherent is not vacuous
     "F-113": "replicator_preserves_coherence", # the coil's preservation claim
     "F-114": "scrambled_exists",              # the failure mode has a witness
 }
