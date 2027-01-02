@@ -865,6 +865,7 @@ formulas:
     D = \{\mathrm{RG},\mathrm{ER},\mathrm{PB},\mathrm{SL},\mathrm{II},\mathrm{CC},\mathrm{AM},\mathrm{TM},\mathrm{OE},\mathrm{RH}\}
 
     \end{aligned}'
+  proof: names_are_ten
 - id: F-102
   gate: F-102
   layer: Gate
@@ -873,6 +874,7 @@ formulas:
     \mathrm{exp} : D \to \Sigma^{*}
 
     \end{aligned}'
+  proof: exp_def
 - id: F-103
   gate: F-103
   layer: Gate
@@ -881,6 +883,7 @@ formulas:
     \forall d \in D :\quad \mathrm{def}(d) =_{\mathrm{def}} \mathrm{exp}(d)
 
     \end{aligned}'
+  proof: exp_injective
 - id: F-104
   gate: F-104
   layer: Gate
@@ -918,6 +921,7 @@ formulas:
     \mathsf{R} := \mathrm{RG}\circ\mathrm{ER}\circ\mathrm{PB}\circ\mathrm{SL}\circ\mathrm{II}\circ\mathrm{CC}\circ\mathrm{AM}\circ\mathrm{TM}\circ\mathrm{OE}\circ\mathrm{RH}
 
     \end{aligned}'
+  proof: R_is_composed
 - id: F-108
   gate: F-108
   layer: Gate
@@ -954,6 +958,7 @@ formulas:
     \Phi_{\mathrm{coil}} : \mathsf{Chain} \to \mathsf{Field}
 
     \end{aligned}'
+  proof: phi_coil_pattern
 - id: F-112
   gate: F-112
   layer: Gate

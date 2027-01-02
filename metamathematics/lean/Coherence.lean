@@ -147,3 +147,46 @@ theorem failure_mode_witness :
   refine ⟨[X, T], by decide, 0, ?_, ?_⟩
   · rfl
   · decide
+
+/-! ### The alignment field
+
+`F-R-2` states `Φ_coil : Chain → Field`, but `Field` was never defined — it
+appeared once, in that formula, and nowhere else. A formula naming a type that
+does not exist is not an unproved claim; it is a claim with no referent.
+
+`F-R-6` already commits the repository to the field's contents:
+
+    buffer(Γ) = (ordered_pattern, spatial_coords, phase)
+
+So `Field` is derived from what the model already says, not invented here: it is
+exactly those three components. `Φ_coil` then maps a pattern to the field that
+holds it, which is the coil's job — it maintains the field, it does not
+transform the pattern. -/
+
+/-- The alignment field a coil maintains: the three components `F-R-6` names. -/
+structure Field where
+  /-- The pattern itself, in order. -/
+  ordered_pattern : List Op
+  /-- Spatial coordinates. No structure is imposed: the spine carries none, and
+      inventing a geometry here would be inventing mathematics. -/
+  spatial_coords : List Nat
+  /-- Phase. Same: carried, not derived. -/
+  phase : Nat
+deriving Repr
+
+/-- `F-R-2`: the coil's field map.
+
+    It is the identity on the pattern and leaves the coordinates and phase to be
+    supplied by the caller, because this carrier has no way to derive them. That
+    is the honest reading: `Φ_coil` *maintains* a field, it does not compute one
+    from the operator word. -/
+def phi_coil (b : List Op) (coords : List Nat) (ph : Nat) : Field :=
+  { ordered_pattern := b, spatial_coords := coords, phase := ph }
+
+/-- The field's pattern component round-trips: the coil does not disturb what it
+    holds. This is the property that makes it a *coil* rather than a transform. -/
+theorem phi_coil_pattern (b : List Op) (c : List Nat) (p : Nat) :
+    (phi_coil b c p).ordered_pattern = b := rfl
+
+/-- A coherent field: the stored pattern is ordered. -/
+def Field.coherent (f : Field) : Prop := ordered f.ordered_pattern

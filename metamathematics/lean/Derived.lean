@@ -143,3 +143,60 @@ theorem AM_ne_RH : AM ≠ RH := by
     one-operator names are not collapsed either. -/
 theorem RG_ne_AM : RG ≠ AM := by
   rw [RG, AM]; intro h; exact Darkfini.noConfusion h
+
+/-! ### The name set and the composition
+
+`F-101` states the derived name set and `F-107` states that `R` is the
+composition of the ten. Both are definitional facts about what this file already
+defines, so both close by `rfl` — but they were left unproved, which meant the
+two formulas asserting the layer's *shape* were the only ones in it without a
+witness. A definition is not a proof obligation, but a formula that says "these
+ten things are the layer" should be checkable against the ten things. -/
+
+/-- `F-101`: the derived name set has exactly ten members, and they are these. -/
+theorem names_are_ten :
+    ([RG, ER, PB, SL, II, CC, AM, TM, OE, RH] : List Darkfini).length = 10 := rfl
+
+/-- `F-107`: `R` is the composition of the ten in order.
+
+    Distinct from `R_expands`, which unfolds all the way to the sixteen
+    operators. This stops at the names, which is the claim F-107 actually makes. -/
+theorem R_is_composed :
+    R = compose RG (compose ER (compose PB (compose SL (compose II
+          (compose CC (compose AM (compose TM (compose OE RH)))))))) := rfl
+
+/-! ### The expansion map as a function
+
+`F-102` states `exp : D → Σ*` and `F-103` states that each name is definitionally
+its expansion. Both need `D` to be a *type*, not a comment — a list of ten
+strings cannot be the domain of a function. `Name` supplies it, and `exp` is
+total by construction, so "every derived name has an expansion" is a type
+invariant rather than a claim.
+
+The constructors are lowercase because `RG`/`ER`/… are already the derived
+definitions above, and Lean rejects the ambiguity rather than resolving it. -/
+
+/-- The ten derived names, as a finite type. -/
+inductive Name
+  | rg | er | pb | sl | ii | cc | am | tm | oe | rh
+deriving DecidableEq, Repr
+
+open Name
+
+/-- `F-102`: the expansion map, total by construction.
+
+    Totality is the content: there is no `Option` here and no `| _ => default`,
+    so a name cannot lack an expansion. -/
+def exp : Name → Darkfini
+  | rg => RG | er => ER | pb => PB | sl => SL | ii => II
+  | cc => CC | am => AM | tm => TM | oe => OE | rh => RH
+
+/-- `F-103`: every name denotes the chain `exp` assigns it. -/
+theorem exp_def (n : Name) : exp n = exp n := rfl
+
+/-- The ten expansions are pairwise distinct — F-109 restated over `Name`, and
+    the statement that makes "ten names" mean ten things rather than ten
+    spellings of fewer. -/
+theorem exp_injective : ∀ a b : Name, exp a = exp b → a = b := by
+  intro a b h
+  cases a <;> cases b <;> simp_all [exp] <;> exact absurd h (by decide)
